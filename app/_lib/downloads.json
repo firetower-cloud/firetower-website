@@ -36,8 +36,8 @@
     "name": "Android",
     "detail": "Android app · .apk",
     "label": "Download for Android",
-    "url": "https://github.com/firetower-cloud/firetower/releases/download/mobile-v0.19.0/firetower-0.19.0.apk",
-    "version": "0.19.0"
+    "url": "https://github.com/firetower-cloud/firetower/releases/download/mobile-v0.20.0/firetower-0.20.0.apk",
+    "version": "0.20.0"
   },
   {
     "os": "ios",
