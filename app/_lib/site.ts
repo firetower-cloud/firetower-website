@@ -20,7 +20,7 @@ export const SUMMARY = "Firetower brings AI coding teams, shared skills and agen
 export const META_DESCRIPTION = "Run AI coding teams on your own infrastructure, 24/7. Share skills, manage access and keep work moving with your choice of agents and models.";
 
 export const REPO_URL = "https://github.com/firetower-cloud/firetower";
-export const DISCORD_URL = "https://discord.gg/Y2HYVEhSc";
+export const DISCORD_URL = "https://discord.gg/YyCw4WnppE";
 export const ENTERPRISE_BOOKING_URL = "https://calendly.com/kevin-westlabs/firetower-enterprise";
 export const REPO_RAW = "https://raw.githubusercontent.com/firetower-cloud/firetower/main";
 export const LICENSE = "AGPL-3.0-only";
