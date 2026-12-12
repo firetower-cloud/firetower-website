@@ -4,6 +4,7 @@ import {
   type LocalizedProps,
 } from "../../_lib/i18n";
 import Link from "next/link";
+import { DISCORD_URL } from "../../_lib/site";
 export function Footer({ locale = "en" }: LocalizedProps) {
   const t = translator(locale);
   return (
@@ -15,7 +16,7 @@ export function Footer({ locale = "en" }: LocalizedProps) {
         </Link>
         <Link href={localizedHref("/docs", locale)}>{t("Documentation")}</Link>
         <a href="https://github.com/firetower-cloud/firetower">GitHub</a>
-        <a href="https://discord.gg/Y2HYVEhSc">{t("Contact us")}</a>
+        <a href={DISCORD_URL}>{t("Contact us")}</a>
         <a href="https://github.com/firetower-cloud/firetower/blob/main/LICENSE">
           AGPL-3.0
         </a>
