@@ -2363,8 +2363,14 @@
   margin: 0 auto;
   text-wrap: balance;
 }
+/* 610px was the measure for the old support line, which was 59 characters and
+   fitted on one. The line under the headline is now 137, and 610 broke it into
+   three short ones — balanced, but far narrower than the 1040px headline above
+   them. 760 is the width at which `text-wrap: balance` settles on two lines of
+   622px instead. It is a ceiling rather than a width: balance picks the actual
+   measure, so this only has to be wide enough to let it find two. */
 .marketing-site .hero-support {
-  max-width: 610px;
+  max-width: 760px;
   text-wrap: balance;
 }
 
