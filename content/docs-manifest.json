@@ -20,8 +20,8 @@
   {
     "id": "join",
     "slug": "join",
-    "title": "Download and connect",
-    "description": "Connect the app to an installation your company already runs.",
+    "title": "Sign in and connect",
+    "description": "Open Firetower in your browser and connect to Firetower Cloud or your company's installation.",
     "section": "Start here",
     "audience": "Team member",
     "headings": [
@@ -31,11 +31,15 @@
       },
       {
         "id": "section-1",
-        "title": "Connect from your computer"
+        "title": "Sign in"
       },
       {
         "id": "section-2",
-        "title": "If you cannot connect"
+        "title": "On your phone"
+      },
+      {
+        "id": "section-3",
+        "title": "If you cannot sign in"
       }
     ]
   },

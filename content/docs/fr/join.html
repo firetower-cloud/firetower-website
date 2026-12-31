@@ -1,74 +1,83 @@
-<p>Ouvrez l’application de bureau. Saisissez le domaine Firetower fourni par votre administrateur.</p>
-<figure class="product-figure tutorial-overview"><button type="button" class="image-expand" data-image="guide-join-page" data-image-title="Écran de connexion de l’application de bureau" aria-label="Agrandir : écran de connexion de l’application de bureau"><span class="themed-image"><img class="image-light" src="/product/guide-join-page-light.webp" alt="Écran de connexion de l’application de bureau" width="1770" height="1275" loading="lazy" decoding="async"><img class="image-dark" src="/product/guide-join-page-dark.webp" alt="Écran de connexion de l’application de bureau" width="1770" height="1275" loading="lazy" decoding="async"></span></button><figcaption>Écran de connexion de l’application de bureau. Données d’exemple. Cliquez pour agrandir.</figcaption></figure>
+<p>Firetower fonctionne dans votre navigateur. Il n’y a rien à installer sur un ordinateur : ouvrez votre adresse Firetower, connectez-vous, et vous avez toute l’application.</p>
+<p>L’adresse dépend de l’endroit où se trouve votre Firetower. <a href="https://cloud.usefiretower.com">Firetower Cloud</a> est la version hébergée. Si votre entreprise exploite sa propre installation, un administrateur vous en donnera l’adresse. Les deux servent la même application.</p>
 <h2 id="section-0">Avant de commencer</h2>
 <ul>
-  <li>Demandez l’URL de Firetower et vos identifiants à un administrateur.</li>
-  <li>Connectez-vous au VPN de l’entreprise si l’installation est privée.</li>
-  <li>
-    L’application de bureau est disponible sur macOS et Windows. Pour un accès mobile, utilisez iOS ou Android.
-  </li>
+  <li>Demandez votre adresse Firetower et vos identifiants à un administrateur, sauf si vous démarrez sur Firetower Cloud.</li>
+  <li>Connectez-vous au VPN de votre entreprise si l’installation est privée.</li>
+  <li>Utilisez une version récente de Chrome, Edge, Safari ou Firefox.</li>
 </ul>
-<h2 id="section-1">Se connecter depuis un ordinateur</h2>
+<h2 id="section-1">Se connecter</h2>
 <ol class="steps">
   <li>
-    <strong> Ouvrez l’URL de Firetower dans un navigateur. </strong>
-    Connectez-vous. Si un mot de passe temporaire vous a été fourni, remplacez-le lorsque l’application le demande.
+    <strong> Ouvrez votre adresse Firetower. </strong>
+    <code>cloud.usefiretower.com</code> pour Firetower Cloud, ou l’adresse fournie par votre administrateur.
   </li>
   <li>
-    <strong>
-      Téléchargez l’application de bureau depuis la page de téléchargement de votre installation.
-    </strong>
-    Choisissez macOS ou Windows. Installez l’application, puis ouvrez-la.
-  </li>
-  <li>
-    <strong> Saisissez la même URL Firetower dans l’application. </strong>
-    Connectez-vous avec votre propre compte.
+    <strong> Connectez-vous. </strong>
+    Utilisez votre propre compte. Remplacez le mot de passe temporaire lorsque cela vous est demandé.
   </li>
   <li>
     <strong> Vérifiez vos accès. </strong>
-    Ouvrez Machines et vérifiez qu’une machine est disponible. Connectez un compte d’agent ou utilisez un compte partagé par votre équipe.
+    Ouvrez Machines et vérifiez qu’une machine vous est accessible. Sur Firetower Cloud vous pouvez en louer une ; sur une installation d’entreprise, c’est un administrateur qui les ajoute.
+  </li>
+  <li>
+    <strong> Raccordez un compte d’agent. </strong>
+    Apportez votre propre abonnement, ou utilisez celui que votre équipe a partagé avec vous.
   </li>
 </ol>
 <aside class="callout">
   <strong> Résultat attendu </strong>
   <p>
-    L’application affiche l’installation de votre entreprise. Il est normal que la liste des espaces de travail soit vide à la première connexion.
+    Firetower s’ouvre sur votre liste d’espaces de travail. Une liste vide est
+    normale lors de votre première visite.
   </p>
 </aside>
-<h2 id="section-2">En cas de problème de connexion</h2>
+<h2 id="section-2">Sur votre téléphone</h2>
+<p>Les applications mobiles permettent de suivre le travail en cours et d’en lancer d’autres. Elles lisent et démarrent ; elles ne gèrent pas les accès.</p>
+<ul>
+  <li><a href="https://testflight.apple.com/join/uhgjMk1y">iPhone et iPad</a> — via TestFlight, tant que l’application est en bêta.</li>
+  <li><a href="https://github.com/firetower-cloud/firetower/releases">Android</a> — le fichier <strong>.apk</strong> de la dernière version <strong>mobile</strong>.</li>
+</ul>
+<p>Connectez-vous avec la même adresse et le même compte que dans le navigateur.</p>
+<h2 id="section-3">En cas de problème de connexion</h2>
 <div class="table-wrap">
   <table>
     <thead>
       <tr>
-        <th>Problème rencontré</th>
-        <th>Points à vérifier</th>
+        <th>Ce que vous voyez</th>
+        <th>Ce qu’il faut vérifier</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td>Serveur inaccessible</td>
+        <td>La page ne se charge pas</td>
         <td>
-          Ouvrez la même URL dans un navigateur sur cet appareil. Vérifiez le VPN et le nom de domaine.
+          Vérifiez l’adresse. Si l’installation est privée, vérifiez que votre
+          VPN est connecté.
         </td>
       </tr>
       <tr>
         <td>Connexion refusée</td>
         <td>
-          Utilisez vos identifiants Firetower, pas ceux de GitHub ou de votre agent. Au besoin, demandez à un administrateur de réinitialiser votre mot de passe.
+          Utilisez vos identifiants Firetower, et non votre compte GitHub ou
+          votre compte d’agent. Demandez à un administrateur de réinitialiser
+          votre mot de passe si nécessaire.
         </td>
       </tr>
       <tr>
         <td>Aucune machine disponible</td>
         <td>
-          Demandez l’accès à une machine partagée. Un administrateur doit ajouter un worker avant de pouvoir lancer des tâches.
+          Demandez l’accès à une machine partagée. Sur une installation
+          d’entreprise, un administrateur doit ajouter un worker avant que
+          quiconque puisse lancer du travail.
         </td>
       </tr>
     </tbody>
   </table>
 </div>
 <p>
-  Pour continuer :
-  <a href="/fr/docs/accounts"> connecter un compte d’agent </a>
+  Suite :
+  <a href="/fr/docs/accounts"> raccorder un compte d’agent </a>
   ou
   <a href="/fr/docs/first-run"> lancer votre première tâche </a>
   .

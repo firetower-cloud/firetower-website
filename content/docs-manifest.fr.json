@@ -20,8 +20,8 @@
   {
     "id": "join",
     "slug": "join",
-    "title": "Télécharger l’application et se connecter",
-    "description": "Connectez l’application à une installation déjà mise en place par votre entreprise.",
+    "title": "Se connecter à Firetower",
+    "description": "Ouvrez Firetower dans votre navigateur et connectez-vous à Firetower Cloud ou à l’installation de votre entreprise.",
     "section": "Premiers pas",
     "audience": "Membre de l’équipe",
     "headings": [
@@ -31,10 +31,14 @@
       },
       {
         "id": "section-1",
-        "title": "Se connecter depuis un ordinateur"
+        "title": "Se connecter"
       },
       {
         "id": "section-2",
+        "title": "Sur votre téléphone"
+      },
+      {
+        "id": "section-3",
         "title": "En cas de problème de connexion"
       }
     ]
