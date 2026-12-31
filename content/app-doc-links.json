@@ -1,14 +1,78 @@
 {
   "repository": "firetower-cloud/firetower",
-  "commit": "3e3ea484bff0c20fc5b1a07b862b9bb6f53aac04",
+  "commit": "aa5971951751e466313c02b07bad05581b3980a7",
   "links": [
     {
-      "source": "README.md:19",
+      "source": "README.md:6",
+      "url": "https://usefiretower.com/docs/install-firetower"
+    },
+    {
+      "source": "README.md:6",
       "url": "https://usefiretower.com/docs"
     },
     {
-      "source": "README.md:87",
-      "url": "https://usefiretower.com/docs"
+      "source": "README.md:34",
+      "url": "https://usefiretower.com/docs/join"
+    },
+    {
+      "source": "README.md:38",
+      "url": "https://usefiretower.com/docs/install-firetower"
+    },
+    {
+      "source": "README.md:44",
+      "url": "https://usefiretower.com/docs/machines"
+    },
+    {
+      "source": "README.md:44",
+      "url": "https://usefiretower.com/docs/accounts"
+    },
+    {
+      "source": "README.md:44",
+      "url": "https://usefiretower.com/docs/first-run"
+    },
+    {
+      "source": "README.md:52",
+      "url": "https://usefiretower.com/docs/architecture"
+    },
+    {
+      "source": "README.md:60",
+      "url": "https://usefiretower.com/docs/trackers"
+    },
+    {
+      "source": "README.md:66",
+      "url": "https://usefiretower.com/docs/requirements"
+    },
+    {
+      "source": "README.md:66",
+      "url": "https://usefiretower.com/docs/profiles"
+    },
+    {
+      "source": "README.md:66",
+      "url": "https://usefiretower.com/docs/people"
+    },
+    {
+      "source": "README.md:67",
+      "url": "https://usefiretower.com/docs/install-firetower"
+    },
+    {
+      "source": "README.md:67",
+      "url": "https://usefiretower.com/docs/skills"
+    },
+    {
+      "source": "README.md:67",
+      "url": "https://usefiretower.com/docs/sharing"
+    },
+    {
+      "source": "README.md:68",
+      "url": "https://usefiretower.com/docs/concepts"
+    },
+    {
+      "source": "README.md:68",
+      "url": "https://usefiretower.com/docs/runs"
+    },
+    {
+      "source": "README.md:68",
+      "url": "https://usefiretower.com/docs/fallback"
     },
     {
       "source": "install/install.sh:46",
@@ -19,12 +83,12 @@
       "url": "https://usefiretower.com/docs/self-hosting"
     },
     {
-      "source": "install/worker.sh:63",
+      "source": "install/worker.sh:72",
       "url": "https://usefiretower.com/docs"
     },
     {
-      "source": "web/components/Shell.tsx:153",
-      "url": "https://www.usefiretower.com/docs"
+      "source": "mobile/app/connect.tsx:137",
+      "url": "https://usefiretower.com/docs"
     }
   ]
 }
