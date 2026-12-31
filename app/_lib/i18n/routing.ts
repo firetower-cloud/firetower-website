@@ -6,6 +6,7 @@ export function localizedHref(path: string, locale: Locale): string {
   if (path === "/" || path.startsWith("/#")) return `/fr${path.slice(1)}`;
   if (path === "/enterprise" || path.startsWith("/enterprise#"))
     return `/fr${path}`;
+  if (/^\/(?:terms|privacy)(?:[#]|$)/.test(path)) return `/fr${path}`;
   if (/^\/docs(?:[/?#]|$)/.test(path)) return `/fr${path}`;
   return path;
 }

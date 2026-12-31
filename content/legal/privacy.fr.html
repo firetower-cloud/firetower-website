@@ -1,0 +1,81 @@
+<p class="legal-lead">Cette politique explique ce que Firetower Cloud collecte, ce qu’il en fait et combien de temps il le conserve. Elle couvre <a href="https://cloud.usefiretower.com">cloud.usefiretower.com</a> et ce site. Elle ne couvre pas une installation Firetower que vous hébergez vous-même, dont vous êtes le responsable de traitement.</p>
+
+<h2 id="who-we-are">1. Qui nous sommes</h2>
+<p><strong>Westlabs LLC</strong>, 704 Wallace Street, Clovis, Nouveau-Mexique 88101, États-Unis, est responsable du traitement des données personnelles collectées via Firetower Cloud. Pour les éléments sur lesquels vos agents travaillent — votre code, vos prompts, vos fichiers — vous êtes le responsable de traitement et nous agissons comme sous-traitant, sur vos instructions.</p>
+<p>Questions et demandes relatives aux données : <a href="mailto:kevin@westlabs.dev">kevin@westlabs.dev</a>.</p>
+
+<h2 id="conversations">2. Les conversations ne sont pas conservées</h2>
+<p>C’est ce que l’on nous demande le plus souvent, alors commençons par là.</p>
+<p>Tant qu’un espace de travail est actif, le plan de contrôle conserve sa conversation afin que les clients puissent la suivre et que les agents puissent reprendre. <strong>Lorsqu’un espace de travail se termine, sa conversation est supprimée en moins d’une minute.</strong> Il n’y a ni délai de grâce, ni archive, ni moyen de la restaurer. Un balayage continu supprime la transcription en même temps que l’espace de travail.</p>
+<p>C’est une propriété de la construction du logiciel plutôt qu’une promesse sur notre comportement, et l’application est open source : vous pouvez le vérifier. Nous ne conservons pas les transcriptions, nous ne les exploitons pas, et nous n’utilisons ni votre code ni vos prompts pour entraîner des modèles.</p>
+<p>Par conséquent, l’historique de vos espaces de travail n’est pas une archive. Exportez ce dont vous avez besoin avant la fin d’un espace de travail.</p>
+
+<h2 id="what-we-collect">3. Ce que nous collectons</h2>
+<p><strong>Compte et organisation.</strong> Vos nom et adresse e-mail, l’organisation à laquelle vous appartenez, votre rôle et vos enregistrements de connexion. Ils nous servent à vous authentifier et à appliquer vos permissions.</p>
+<p><strong>Facturation.</strong> Votre offre, le nombre de sièges, l’état de l’abonnement, ainsi que l’adresse de facturation et les informations fiscales fournies au paiement. Les données de carte vont directement à notre prestataire de paiement ; nous ne voyons ni ne stockons aucun numéro de carte.</p>
+<p><strong>Relevés d’usage.</strong> Un registre du travail exécuté par votre organisation : quand un tour a eu lieu, quels agent et modèle ont été utilisés, combien de jetons ont été consommés, qui l’a lancé, et sous quels noms d’espace de travail et de session. C’est la base du panneau Usage et de la facturation. Les noms de session et d’espace de travail sont des textes que vous choisissez : évitez d’y placer des secrets.</p>
+<p><strong>Vos éléments, le temps du travail.</strong> Contenus de dépôts, fichiers d’espace de travail, prompts, artefacts et identifiants que vous raccordez. Les identifiants sont chiffrés. Le reste n’est conservé que le temps du travail auquel il appartient — voir les sections 2 et 5.</p>
+<p><strong>Relevés techniques.</strong> Journaux serveur et de sécurité ordinaires : adresse IP, agent utilisateur, horodatages et requêtes. Ils servent à exploiter, sécuriser et déboguer le service.</p>
+<p><strong>Mesure d’audience du site.</strong> Sur ce site, nous utilisons Google Analytics pour compter les visites et comprendre quelles pages sont lues. Il dépose des cookies. Il n’est pas chargé dans l’application.</p>
+
+<h2 id="why">4. Pourquoi, et sur quelle base</h2>
+<ul>
+  <li><strong>Fournir le service</strong> — exécuter les espaces de travail, coordonner les agents, appliquer les permissions. Base : exécution de notre contrat.</li>
+  <li><strong>Vous facturer</strong> — offres, sièges, machines, registre d’usage. Base : contrat, et obligation légale de conservation comptable.</li>
+  <li><strong>Sécuriser et maintenir le service</strong> — journaux, traitement des abus, débogage. Base : notre intérêt légitime à un service disponible et non détourné.</li>
+  <li><strong>Communiquer avec vous</strong> — avis de service, avis de sécurité, facturation. Base : contrat et intérêt légitime.</li>
+  <li><strong>Comprendre ce site</strong> — mesure d’audience. Base : votre consentement lorsqu’il est requis.</li>
+  <li><strong>Respecter la loi</strong> — lorsque nous y sommes tenus. Base : obligation légale.</li>
+</ul>
+<p>Nous ne vendons pas de données personnelles. Nous ne les partageons pas à des fins de publicité comportementale. Nous ne les utilisons pas pour entraîner des modèles.</p>
+
+<h2 id="retention">5. Durées de conservation</h2>
+<table>
+  <thead><tr><th>Quoi</th><th>Combien de temps</th></tr></thead>
+  <tbody>
+    <tr><td>Conversations et fichiers d’espace de travail</td><td>Jusqu’à la fin de l’espace de travail, puis supprimés en moins d’une minute</td></tr>
+    <tr><td>Registre d’usage (facturation et analyse)</td><td>180 jours, soit les six mois affichés dans le produit</td></tr>
+    <tr><td>Données de compte et d’organisation</td><td>Tant que votre compte est ouvert, puis supprimées selon notre calendrier habituel</td></tr>
+    <tr><td>Identifiants chiffrés que vous raccordez</td><td>Jusqu’à leur retrait ou la fermeture du compte</td></tr>
+    <tr><td>Factures et pièces comptables</td><td>Aussi longtemps que la loi fiscale et comptable l’exige</td></tr>
+    <tr><td>Journaux serveur et de sécurité</td><td>Une courte fenêtre glissante, puis écrasés</td></tr>
+  </tbody>
+</table>
+
+<h2 id="where-it-goes">6. Où vont vos travaux quand un agent s’exécute</h2>
+<p>Firetower ne revend aucune capacité de modèle. Vous raccordez vos propres abonnements d’agents et vos propres hébergeurs Git ; lorsqu’un agent s’exécute, vos prompts, votre code et vos fichiers sont transmis au fournisseur dont vous avez choisi le compte, selon la politique <em>de ce fournisseur</em>, et non la nôtre. Il en va de même pour chaque hébergeur Git, outil de suivi et service tiers que vous raccordez.</p>
+<p>Nous transmettons ces éléments pour que le travail ait lieu. Nous n’en conservons pas de copie au-delà de ce que décrivent les sections 2 et 5, et nous n’avons aucun contrôle sur ce que ces fournisseurs en font. Lisez leurs politiques : ce sont eux qui détiennent votre code à cet instant.</p>
+
+<h2 id="sub-processors">7. Qui d’autre traite des données pour nous</h2>
+<p>Nous gardons cette liste courte, volontairement.</p>
+<ul>
+  <li><strong>Stripe</strong> — paiements, abonnements et encaissement. Reçoit directement vos informations de facturation et vos données de carte. Nous ne détenons aucun numéro de carte.</li>
+  <li><strong>Google</strong> — connexion avec Google, si vous la choisissez ; hébergement de ce site ; et Google Analytics sur ce site. Pour la connexion, nous demandons uniquement <code>openid email</code>, utilisons la réponse une fois pour trouver ou créer votre compte, et ne conservons aucun jeton : ni jeton de rafraîchissement, ni accès hors ligne.</li>
+</ul>
+<p>Chacun est tenu de ne traiter les données que sur nos instructions.</p>
+
+<h2 id="transfers">8. Transferts internationaux</h2>
+<p>Nous sommes une société des États-Unis et le service y est exploité. Si vous êtes hors des États-Unis, vos données y sont transférées, ainsi qu’aux prestataires ci-dessus. Lorsque la loi impose un mécanisme de transfert — telles les clauses contractuelles types de la Commission européenne — nous nous appuyons sur celui que proposent nos prestataires. Écrivez-nous à <a href="mailto:kevin@westlabs.dev">kevin@westlabs.dev</a> et nous vous indiquerons ce qui s’applique à votre situation.</p>
+
+<h2 id="security">9. Sécurité</h2>
+<p>Les identifiants raccordés sont chiffrés, la clé racine étant conservée séparément des sauvegardes de base de données. Les accès sont cloisonnés : chacun atteint ce que les administrateurs de son organisation lui ont accordé, et les organisations sont isolées les unes des autres. Les communications sont chiffrées.</p>
+<p>Aucun service n’est à l’abri. Si une violation affecte vos données personnelles, nous vous en informerons, ainsi que toute autorité à laquelle nous le devons, dans les délais légaux.</p>
+
+<h2 id="your-rights">10. Vos droits</h2>
+<p>Selon votre lieu de résidence, vous pouvez disposer du droit d’accéder aux données personnelles que nous détenons sur vous, de les rectifier, de les effacer, d’en recevoir une copie portable, de vous opposer au traitement ou d’en demander la limitation, et de retirer votre consentement. Dans l’EEE et au Royaume-Uni, vous pouvez également saisir votre autorité de protection des données. En Californie, vous pouvez demander ce qui a été collecté et en demander la suppression, sans que cela vous soit préjudiciable.</p>
+<p>Écrivez à <a href="mailto:kevin@westlabs.dev">kevin@westlabs.dev</a>. Nous répondons dans le délai légal — un mois dans l’EEE et au Royaume-Uni, 45 jours en Californie — et nous pouvons devoir vérifier votre identité au préalable.</p>
+<p>Si l’organisation à laquelle appartient votre compte est gérée par votre employeur, certaines demandes relèvent plutôt de lui : c’est lui qui décide de ce qui existe dans son Firetower et de qui peut le voir.</p>
+
+<h2 id="self-hosted">11. Installations auto-hébergées et télémétrie</h2>
+<p>Si vous hébergez Firetower vous-même, nous ne sommes pas responsables de son contenu et cette politique ne s’y applique pas. Une installation auto-hébergée nous transmet un relevé quotidien, sauf si un administrateur le désactive dans Organisation → Paramètres.</p>
+<p>Ce relevé contient des versions et des décomptes : nombre de personnes inscrites, nombre de personnes actives, nombre d’espaces de travail et de sessions, agents utilisés. <strong>Il ne contient ni code, ni prompts, ni noms de dépôts ou de branches, ni titres de tâches, ni noms de comptes, ni aucun identifiant de personne</strong> — pas même sous forme de hachage. L’installation est identifiée par un hachage salé dont le sel est généré chez vous et n’est jamais transmis. La page des paramètres vous montre, à la demande, le document exact qui serait envoyé.</p>
+
+<h2 id="children">12. Mineurs</h2>
+<p>Firetower Cloud s’adresse aux professionnels et ne vise pas les enfants. Nous ne collectons pas sciemment de données personnelles concernant une personne de moins de 16 ans. Si vous pensez que c’est le cas, dites-le-nous et nous les supprimerons.</p>
+
+<h2 id="changes">13. Modification de cette politique</h2>
+<p>Nous pouvons mettre à jour cette politique. La date d’effet indiquée en haut de cette page précise depuis quand la version actuelle s’applique. Pour les changements substantiels, nous donnons un préavis raisonnable avant leur prise d’effet.</p>
+<p>Cette traduction est fournie pour votre commodité. En cas de divergence, la version anglaise fait foi.</p>
+
+<h2 id="contact">14. Contact</h2>
+<p class="legal-address">Westlabs LLC<br>704 Wallace Street<br>Clovis, Nouveau-Mexique 88101<br>États-Unis<br><a href="mailto:kevin@westlabs.dev">kevin@westlabs.dev</a></p>

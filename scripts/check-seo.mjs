@@ -289,6 +289,8 @@ if (!read("docs/requirements.md").includes("|"))
 for (const [english, french] of [
   ["/", "/fr"],
   ["/enterprise", "/fr/enterprise"],
+  ["/terms", "/fr/terms"],
+  ["/privacy", "/fr/privacy"],
   ...manifest.map((d) => {
     const path = "/docs" + (d.slug ? "/" + d.slug : "");
     return [path, "/fr" + path];

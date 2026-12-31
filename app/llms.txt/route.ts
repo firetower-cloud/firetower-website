@@ -61,6 +61,8 @@ English is the default. The homepage, Enterprise offer and all documentation gui
 - [Website](${SITE_URL}): Product overview.
 - [Firetower Cloud](${CLOUD_URL}): The hosted control plane. Sign in to start.
 - [Source repository](${REPO_URL}): Application source, issues and releases.
+- [Terms of Service](${SITE_URL}/terms): The contract for Firetower Cloud.
+- [Privacy Policy](${SITE_URL}/privacy): What Firetower Cloud collects and for how long. Conversations are deleted within a minute of a workspace ending.
 - [Community support](${DISCORD_URL}): Firetower Discord.
 `;
   return new Response(body, {

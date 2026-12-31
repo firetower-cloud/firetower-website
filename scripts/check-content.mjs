@@ -12,6 +12,10 @@ const routes = new Map([
   ["/enterprise", "out/enterprise.html"],
   ["/fr", "out/fr.html"],
   ["/fr/enterprise", "out/fr/enterprise.html"],
+  ["/terms", "out/terms.html"],
+  ["/privacy", "out/privacy.html"],
+  ["/fr/terms", "out/fr/terms.html"],
+  ["/fr/privacy", "out/fr/privacy.html"],
   ...manifest.flatMap((d) =>
     ["", "/fr"].map((prefix) => [
       prefix + (d.slug ? "/docs/" + d.slug : "/docs"),

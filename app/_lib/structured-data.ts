@@ -18,6 +18,7 @@ import {
  */
 import { AUTHOR, NAME, REPO_URL, SITE_URL, SUMMARY, TAGLINE } from "./site";
 import { ENTERPRISE_TITLE, ENTERPRISE_DESCRIPTION } from "./enterprise";
+import { legalCopy, type LegalPage } from "./legal";
 import { findDoc, href, trail } from "../(en)/docs/_lib/nav";
 
 export const ORG_ID = `${SITE_URL}/#organization`;
@@ -233,6 +234,54 @@ export function enterpriseLd(locale: Locale = "en") {
             name: locale === "fr" ? "Entreprise" : "Enterprise",
             item: url,
           },
+        ],
+      },
+    ],
+  };
+}
+
+/**
+ * Terms and Privacy.
+ *
+ * `WebPage` rather than anything cleverer. schema.org has no type for "this
+ * is our contract", and the nearest candidates describe creative works or
+ * legislation. A breadcrumb and an accurate description are what a crawler
+ * can actually use here.
+ */
+export function legalLd(page: LegalPage, locale: Locale = "en") {
+  const copy = legalCopy(page, locale);
+  const url = SITE_URL + copy.path;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: copy.title,
+        description: copy.description,
+        inLanguage: locale,
+        isPartOf: { "@id": SITE_ID },
+        about: { "@id": ORG_ID },
+        breadcrumb: { "@id": `${url}#breadcrumbs` },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: `${url}/opengraph-image`,
+          width: 1200,
+          height: 630,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumbs`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: NAME,
+            item: SITE_URL + (locale === "fr" ? "/fr" : ""),
+          },
+          { "@type": "ListItem", position: 2, name: copy.heading, item: url },
         ],
       },
     ],

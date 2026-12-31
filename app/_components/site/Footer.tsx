@@ -17,6 +17,8 @@ export function Footer({ locale = "en" }: LocalizedProps) {
         <Link href={localizedHref("/docs", locale)}>{t("Documentation")}</Link>
         <a href="https://github.com/firetower-cloud/firetower">GitHub</a>
         <a href={DISCORD_URL}>{t("Contact us")}</a>
+        <Link href={localizedHref("/terms", locale)}>{t("Terms")}</Link>
+        <Link href={localizedHref("/privacy", locale)}>{t("Privacy")}</Link>
         <a href="https://github.com/firetower-cloud/firetower/blob/main/LICENSE">
           AGPL-3.0
         </a>
