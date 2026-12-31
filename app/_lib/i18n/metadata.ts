@@ -4,7 +4,7 @@ import { ENTERPRISE_TITLE, ENTERPRISE_DESCRIPTION } from "../enterprise";
 import { localizedHref, type Locale } from "./index";
 
 export const frenchHomeTitle =
-  "Firetower — Vos équipes d’agents IA sur votre infrastructure";
+  "Firetower — Vos agents de code, toujours actifs";
 export const frenchHomeDescription =
   "Faites travailler vos équipes d’agents IA 24 h/24 sur votre infrastructure. Partagez vos compétences et vos abonnements. Choisissez vos agents et vos modèles.";
 export const frenchEnterpriseTitle =

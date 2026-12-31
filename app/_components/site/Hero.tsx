@@ -5,7 +5,7 @@ import {
   type LocalizedProps,
 } from "../../_lib/i18n";
 import Link from "next/link";
-import { DownloadButton } from "./DownloadButton";
+import { CloudButton } from "./CloudButton";
 import { ProductImage } from "./ProductImage";
 export function Hero({ locale = "en" }: LocalizedProps) {
   const t = translator(locale);
@@ -15,12 +15,23 @@ export function Hero({ locale = "en" }: LocalizedProps) {
         <svg className="hero-emblem" viewBox="0 0 64 80" aria-hidden="true">
           <use href="#tower" />
         </svg>
-        <h1>{t("Run AI coding teams on your own infrastructure, 24/7.")}</h1>
+        {/* Both lines are the application's own, so somebody who reads this
+            and then signs up meets the same sentence twice: `SIGN_HEADING`
+            and `SIGN_SUB` in the application repository's
+            `desktop/src/ui/onboarding/onboarding-copy.ts`, where
+            `signin-copy-port.test.ts` holds them character for character.
+            The full stop on the heading is this site's convention and the
+            one deliberate difference. */}
+        <h1>{t("Your coding agents, always on.")}</h1>
         <p className="hero-support">
-          {t("Built for enterprise. Unopinionated harness, model agnostic.")}
+          {t(
+            "Run Claude Code, Codex, and other coding agents with as many subscriptions as you like, in cloud sandboxes or on your own infrastructure.",
+          )}
         </p>
+        {/* The two buttons are the positioning: Firetower runs the machines,
+            or you do. Keep them adjacent. */}
         <div className="hero-actions">
-          <DownloadButton locale={locale} />
+          <CloudButton locale={locale} />
           <Link
             className="button outline features-link"
             href={localizedHref("/docs/install-firetower", locale)}

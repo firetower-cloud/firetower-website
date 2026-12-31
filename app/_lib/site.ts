@@ -11,13 +11,29 @@ export const SITE_URL = "https://usefiretower.com";
 
 export const NAME = "Firetower";
 
-/** The README's opening line. It is the best sentence we have; reuse it. */
-export const TAGLINE = "Run AI coding teams on your own infrastructure, 24/7.";
+/**
+ * The application's own heading, from `SIGN_HEADING` in the onboarding copy.
+ * The site and the product say the same thing; reuse it.
+ */
+export const TAGLINE = "Your coding agents, always on.";
 
-export const SUMMARY = "Firetower brings AI coding teams, shared skills and agent accounts together on your infrastructure. Built for enterprise. Unopinionated harness, model agnostic.";
+export const SUMMARY = "Firetower runs teams of AI coding agents in cloud sandboxes or on infrastructure you own. Share skills and agent accounts, bring your own subscriptions, and keep work moving. Built for enterprise. Unopinionated harness, model agnostic.";
 
 /** Shorter, for cards and social where 160 characters is the budget. */
-export const META_DESCRIPTION = "Run AI coding teams on your own infrastructure, 24/7. Share skills, manage access and keep work moving with your choice of agents and models.";
+export const META_DESCRIPTION = "Run Claude Code, Codex and other coding agents 24/7 — in Firetower Cloud sandboxes or on your own infrastructure. Share skills, manage access, bring your own subscriptions.";
+
+/**
+ * Firetower Cloud — the hosted control plane, and the site's primary call to
+ * action everywhere a platform download used to be.
+ *
+ * It serves the same interface as the native shells did: `desktop/src` in the
+ * application repository is what `ft-server` embeds and answers with at `/`,
+ * so "open it in a browser" and "the app" are the same product rather than a
+ * cut-down version of it. The desktop installers this replaced stopped being
+ * built in the application repository's CI, and the last ones published were
+ * `desktop-v0.52.0` on 14 December 2026.
+ */
+export const CLOUD_URL = "https://cloud.usefiretower.com";
 
 export const REPO_URL = "https://github.com/firetower-cloud/firetower";
 export const DISCORD_URL = "https://discord.gg/YyCw4WnppE";

@@ -2355,7 +2355,6 @@
   }
 }
 
-/* Verified platform download split button. */
 .marketing-site .hero-intro {
   max-width: 1100px;
 }
@@ -2368,98 +2367,12 @@
   max-width: 610px;
   text-wrap: balance;
 }
-.marketing-site .split-download {
-  display: inline-flex;
-  position: relative;
-  text-align: left;
-  isolation: isolate;
-}
-.marketing-site .split-download [hidden] {
-  display: none !important;
-}
-.marketing-site .split-download .download-main {
-  border-radius: 9px 0 0 9px;
-  border-right: 0;
-  padding-right: 17px;
+
+/* The primary call to action. Inherits `.button`; these are the widths the
+   platform download split button held at each breakpoint, so the hero and the
+   nav lay out exactly as they did before it became one link. */
+.marketing-site .cloud-cta {
   min-width: 174px;
-}
-.marketing-site .split-download .download-toggle {
-  border-radius: 0 9px 9px 0;
-  border-left: 1px solid color-mix(in srgb, var(--paper) 25%, var(--ink));
-  padding: 10px 12px;
-  min-width: 44px;
-  min-height: 44px;
-}
-.marketing-site .split-download .download-toggle svg {
-  width: 16px;
-  height: 16px;
-}
-.marketing-site .split-download .download-toggle[aria-expanded="true"] {
-  background: color-mix(in srgb, var(--ink) 88%, var(--paper));
-}
-.marketing-site .download-options {
-  position: absolute;
-  left: 0;
-  top: calc(100% + 9px);
-  width: 310px;
-  max-width: calc(100vw - 36px);
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  box-shadow: 0 16px 45px #0002;
-  z-index: 50;
-  padding: 9px;
-}
-.marketing-site .download-panel-title {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--muted);
-  padding: 8px 10px 10px;
-}
-.marketing-site .download-options a {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  padding: 11px 10px;
-  border-radius: 7px;
-  text-decoration: none;
-}
-.marketing-site .download-options a:hover,
-.marketing-site .download-options a:focus-visible {
-  background: var(--soft);
-  outline: 2px solid transparent;
-  outline-offset: -2px;
-}
-.marketing-site .download-options a:focus-visible {
-  outline-color: var(--ink);
-}
-.marketing-site .download-options b {
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.4;
-  display: block;
-}
-.marketing-site .download-options small {
-  display: block;
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--muted);
-  margin-top: 3px;
-}
-.marketing-site .download-options a > svg {
-  width: 16px;
-  height: 16px;
-  flex: none;
-  color: var(--muted);
-}
-.marketing-site .download-platform-note {
-  font-size: 11px;
-  line-height: 1.6;
-  border-top: 1px solid var(--line);
-  padding: 11px 10px 4px;
-  margin: 7px 0 0;
 }
 .marketing-site .hero-actions {
   position: relative;
@@ -2479,15 +2392,8 @@
   .marketing-site .hero-actions {
     flex-wrap: wrap;
   }
-  .marketing-site .download-options {
-    left: 50%;
-    transform: translateX(-50%);
-  }
-  .marketing-site .split-download .download-main {
+  .marketing-site .hero-actions .cloud-cta {
     font-size: 13px;
-    min-width: 174px;
-  }
-  .marketing-site .split-download .download-toggle {
     min-height: 44px;
   }
   .marketing-site .hero-actions .features-link {
@@ -2501,12 +2407,7 @@
     align-items: center;
     gap: 10px;
   }
-  .marketing-site .split-download {
-    min-width: 238px;
-  }
-  .marketing-site .split-download .download-main {
-    flex: 1;
-  }
+  .marketing-site .hero-actions .cloud-cta,
   .marketing-site .hero-actions .features-link {
     min-width: 238px;
   }
@@ -2525,13 +2426,10 @@
   .marketing-site .hero-support {
     font-size: 15px;
   }
-  .marketing-site .download-options {
-    width: 284px;
-  }
-  .marketing-site .hero-actions .download-main {
+  .marketing-site .hero-actions .cloud-cta {
     font-size: 13px;
   }
-  .marketing-site .split-download,
+  .marketing-site .hero-actions .cloud-cta,
   .marketing-site .hero-actions .features-link {
     min-width: 234px;
   }
@@ -3534,33 +3432,6 @@
   outline: 2px solid var(--ink);
   outline-offset: 5px;
 }
-.marketing-site .download-modal-links {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 24px;
-}
-.marketing-site .download-modal-links a {
-  display: block;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 17px;
-}
-.marketing-site .download-modal-links a strong {
-  display: block;
-  font-size: 16px;
-  font-weight: 500;
-}
-.marketing-site .download-modal-links a small {
-  display: block;
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 7px;
-}
-.marketing-site .download-modal-links a.preferred {
-  border-color: var(--ink);
-  background: var(--soft);
-}
 .marketing-site .closing .closing-content > p {
   font-size: 18px;
   color: inherit;
@@ -4036,9 +3907,6 @@
   .marketing-site .faq-list summary {
     font-size: 16px;
   }
-  .marketing-site .download-modal-links {
-    grid-template-columns: 1fr;
-  }
   .marketing-site .closing .closing-content > p {
     font-size: 16px;
   }
@@ -4087,31 +3955,10 @@
   gap: 24px;
   flex-wrap: wrap;
 }
-.marketing-site .nav-end .download-main {
+.marketing-site .nav-end .cloud-cta {
   font-size: 12px;
   padding-inline: 12px;
-}
-.marketing-site .nav-end .download-options {
-  left: auto;
-  right: 0;
-}
-.marketing-site .closing .split-download {
-  text-align: left;
-}
-.marketing-site .download-options a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 14px;
-  gap: 20px;
-}
-.marketing-site .download-options a small {
-  display: block;
-}
-.marketing-site .download-options .download-platform-note a {
-  display: inline;
-  padding: 0;
-  text-decoration: underline;
+  min-width: 0;
 }
 .marketing-site .modal-launch {
   font-size: inherit;
@@ -4124,7 +3971,7 @@
   --animation-play-state: running;
 }
 @media (max-width: 760px) {
-  .marketing-site .nav-end .split-download {
+  .marketing-site .nav-end .cloud-cta {
     display: none;
   }
   .marketing-site .site-footer {
@@ -4139,11 +3986,6 @@
 }
 .marketing-site .closing-art {
   border-radius: inherit;
-}
-.marketing-site .closing .download-options {
-  top: auto;
-  bottom: calc(100% + 12px);
-  color: var(--ink);
 }
 
 /* Use cases and agent placement: readable without opening a demo. */

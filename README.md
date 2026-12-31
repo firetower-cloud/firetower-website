@@ -63,19 +63,13 @@ The snapshot records the audited app commit. Update it when app links change. Th
 
 After deployment, verify indexing and Core Web Vitals in Search Console and submit `https://usefiretower.com/sitemap.xml`. Local checks cannot establish production indexing or real-user performance.
 
-## Downloads
+## The call to action
 
-`DownloadButton` detects the visitor's platform, including iPad desktop mode, and offers all supported alternatives. Unsupported or unknown platforms get the platform chooser.
+Every primary button — nav, hero and closing section — is `CloudButton`, one link to `cloud.usefiretower.com`. There is no platform detection and no release feed to read: the control plane serves the same web application the native shells wrapped, so a browser is the product rather than a lesser version of it.
 
-The resolver reads GitHub's release list and selects stable `desktop-v*` and `mobile-v*` packages separately. It only uses asset URLs actually returned by GitHub. It excludes signatures, drafts and prereleases. iOS uses the existing TestFlight invitation. Results are cached locally for six hours, with one request shared by the page's buttons.
+This replaced `DownloadButton`, which resolved the visitor's platform against GitHub's release list and offered an installer. The desktop installers it offered are no longer built — the application repository took those jobs out of CI, and the last ones published were `desktop-v0.52.0` on 14 December 2026 — so the snapshot it fell back to was serving 0.46.0 against a product at 0.98. Gone with it: `app/_lib/downloads.ts`, the committed snapshot, `scripts/sync-downloads.mjs`, its unit tests and the six-hourly `refresh-downloads.yml` workflow.
 
-If GitHub is unavailable or rate-limited, the checked-in snapshot remains usable. Refresh that fallback periodically:
-
-```sh
-npm run sync:downloads
-```
-
-This does not require a GitHub token or a website backend. Unit tests cover release selection, asset validation and device detection.
+The mobile applications are still built and released. They are listed in `/docs/join`, which is where somebody looking for a device goes.
 
 ## Images and branding
 

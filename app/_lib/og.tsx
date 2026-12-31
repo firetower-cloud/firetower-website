@@ -6,7 +6,7 @@ import { ImageResponse } from "next/og";
 export const OG_SIZE = { width: 1200, height: 630 };
 export const X_SIZE = { width: 1200, height: 600 };
 export const OG_CONTENT_TYPE = "image/png";
-export const OG_ALT = "Firetower — Run AI coding teams on your own infrastructure, 24/7.";
+export const OG_ALT = "Firetower — Your coding agents, always on.";
 
 export function renderOgImage({ title, description, section, label = section ? "Documentation" : undefined, footer, path = "usefiretower.com", format = "og" }: {
   title: string;

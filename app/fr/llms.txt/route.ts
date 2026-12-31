@@ -6,7 +6,7 @@ export function GET() {
   const sections = [...new Set(docs.map((d) => d.section))];
   const body = `# Documentation Firetower
 
-> Firetower permet de faire travailler des équipes d’agents IA sur votre infrastructure. Choisissez vos agents, vos modèles et vos abonnements.
+> Firetower permet de faire travailler des équipes d’agents IA dans des sandboxes Firetower Cloud ou sur votre propre infrastructure. Choisissez vos agents, vos modèles et vos abonnements.
 
 Les guides ci-dessous décrivent l’installation, les outils, le travail des agents, les accès et la maintenance. Les libellés des boutons restent conformes à l’application. Les captures utilisent des données d’exemple.
 
