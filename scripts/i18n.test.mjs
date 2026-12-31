@@ -96,7 +96,7 @@ test("every French guide keeps the English guide's anchors, screenshots, and tec
       `${doc.id}: English documentation link`,
     );
     assert.equal(
-      /Select to enlarge|Desktop app · sample data|Enlarge:/.test(fr),
+      /Select to enlarge|Web app · sample data|Enlarge:/.test(fr),
       false,
       `${doc.id}: untranslated caption`,
     );

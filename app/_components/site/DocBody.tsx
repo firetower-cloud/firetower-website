@@ -84,7 +84,7 @@ export function DocBody({
           {locale === "fr"
             ? "Application · données d’exemple"
             : image.name.startsWith("setup-")
-              ? "Desktop app · sample data"
+              ? "Web app · sample data"
               : "Product interface · example content"}
         </p>
       </dialog>

@@ -1296,7 +1296,7 @@
     border-radius: 5px 5px 0 0;
     max-height: 430px;
   }
-  .marketing-site .desktop-shot {
+  .marketing-site .wide-shot {
     display: none !important;
   }
   .marketing-site .mobile-shot {
@@ -2967,13 +2967,6 @@
   padding: 55px 135px 65px 48px;
   min-height: 560px;
 }
-.marketing-site .desktop-device {
-  max-width: 1160px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 25px 50px #00000010;
-}
 .marketing-site .device-title {
   display: flex;
   justify-content: space-between;
@@ -2981,9 +2974,6 @@
   padding: 13px 20px;
   font-size: 11px;
   color: var(--muted);
-}
-.marketing-site .desktop-device img {
-  width: 100%;
 }
 .marketing-site .phone-device {
   position: absolute;
@@ -3809,9 +3799,6 @@
   .marketing-site .device-showcase {
     padding: 20px 15px 0;
     min-height: 0;
-  }
-  .marketing-site .desktop-device {
-    margin-bottom: 25px;
   }
   .marketing-site .device-title {
     font-size: 9px;

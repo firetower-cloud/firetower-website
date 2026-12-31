@@ -73,7 +73,16 @@ The mobile applications are still built and released. They are listed in `/docs/
 
 ## Images and branding
 
-The homepage product views come from the approved v102 redesign. Workflow, sharing, phone and fallback examples are illustrative. The setup and workflow guides use step-by-step screenshots of real desktop components with sample API data, in both themes. Sharing, backup and update screenshots highlight the controls to use. Artifact and preview examples use the actual annotation picker. Native app update availability is simulated for capture; screenshots do not demonstrate a live installation, provider sign-in, backup or upgrade. Capturing them did not change the application repository.
+Screenshots are captioned **Web app · sample data**. The application is one
+bundle in two shells and only one of them is left — the browser tab the control
+plane serves — so the captions say web app even though the captures predate the
+desktop installers being retired. The interface is identical; the shell is not
+worth naming. The caption is written into each `<figcaption>` in
+`content/docs/`, and the lightbox's copy of it is in
+`app/_components/site/DocBody.tsx`; `scripts/i18n.test.mjs` holds the French
+bodies to not carrying the English one.
+
+The homepage product views come from the approved v102 redesign. Workflow, sharing, phone and fallback examples are illustrative. The setup and workflow guides use step-by-step screenshots of real application components with sample API data, in both themes. Sharing, backup and update screenshots highlight the controls to use. Artifact and preview examples use the actual annotation picker. Screenshots do not demonstrate a live installation, provider sign-in, backup or upgrade. Capturing them did not change the application repository.
 
 Images and fonts are served locally. `image-sizes.json` reserves the correct image dimensions before loading. DM Sans is licensed under the SIL Open Font License. Agent logos retain their owners' branding; Cursor and Mistral artwork came from their official brand pages.
 
