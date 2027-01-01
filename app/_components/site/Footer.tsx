@@ -11,6 +11,7 @@ export function Footer({ locale = "en" }: LocalizedProps) {
     <footer className="shell site-footer">
       <span>© {new Date().getFullYear()} Westlabs LLC</span>
       <nav aria-label={t("Footer")}>
+        <Link href={localizedHref("/pricing", locale)}>{t("Pricing")}</Link>
         <Link href={localizedHref("/enterprise", locale)}>
           {t("Enterprise")}
         </Link>

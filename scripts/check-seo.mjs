@@ -289,6 +289,7 @@ if (!read("docs/requirements.md").includes("|"))
 for (const [english, french] of [
   ["/", "/fr"],
   ["/enterprise", "/fr/enterprise"],
+  ["/pricing", "/fr/pricing"],
   ["/terms", "/fr/terms"],
   ["/privacy", "/fr/privacy"],
   ...manifest.map((d) => {

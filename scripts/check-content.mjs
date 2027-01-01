@@ -12,6 +12,8 @@ const routes = new Map([
   ["/enterprise", "out/enterprise.html"],
   ["/fr", "out/fr.html"],
   ["/fr/enterprise", "out/fr/enterprise.html"],
+  ["/pricing", "out/pricing.html"],
+  ["/fr/pricing", "out/fr/pricing.html"],
   ["/terms", "out/terms.html"],
   ["/privacy", "out/privacy.html"],
   ["/fr/terms", "out/fr/terms.html"],

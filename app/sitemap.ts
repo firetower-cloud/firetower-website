@@ -13,6 +13,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       fr: `${SITE_URL}/fr/enterprise`,
       priority: 0.9,
     },
+    {
+      en: `${SITE_URL}/pricing`,
+      fr: `${SITE_URL}/fr/pricing`,
+      priority: 0.9,
+    },
     // Low priority, but they must be listed: check-seo fails any exported
     // page the sitemap does not offer, and both are linked from the
     // application's sign-in screen.

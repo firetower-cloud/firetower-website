@@ -48,6 +48,7 @@ export function Header({
           >
             {t("Enterprise")}
           </Link>
+          <Link href={localizedHref("/pricing", locale)}>{t("Pricing")}</Link>
           <Link href={localizedHref("/docs", locale)}>{t("Docs")}</Link>
           <div className="nav-community">
             <a
