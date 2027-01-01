@@ -15,17 +15,22 @@ export function Hero({ locale = "en" }: LocalizedProps) {
         <svg className="hero-emblem" viewBox="0 0 64 80" aria-hidden="true">
           <use href="#tower" />
         </svg>
-        {/* Both lines are the application's own, so somebody who reads this
-            and then signs up meets the same sentence twice: `SIGN_HEADING`
-            and `SIGN_SUB` in the application repository's
-            `desktop/src/ui/onboarding/onboarding-copy.ts`, where
-            `signin-copy-port.test.ts` holds them character for character.
-            The full stop on the heading is this site's convention and the
-            one deliberate difference. */}
+        {/* The heading is still the application's `SIGN_HEADING`, from
+            `desktop/src/ui/onboarding/onboarding-copy.ts`, with this site's
+            full stop on it.
+
+            **The line under it is no longer `SIGN_SUB`.** It was, word for
+            word, and the owner has since replaced "in cloud sandboxes or on
+            your own infrastructure" with "in the most affordable cloud
+            sandboxes or on your own machines". The two surfaces now say
+            different things, which is a product decision rather than a
+            drift — but `signin-copy-port.test.ts` pins the application's
+            copy, so nothing over there moves on its own and anybody
+            reconciling the two should start here. */}
         <h1>{t("Your coding agents, always on.")}</h1>
         <p className="hero-support">
           {t(
-            "Run Claude Code, Codex, and other coding agents with as many subscriptions as you like, in cloud sandboxes or on your own infrastructure.",
+            "Run Claude Code, Codex, and other coding agents with as many subscriptions as you like, in the most affordable cloud sandboxes or on your own machines.",
           )}
         </p>
         {/* The two buttons are the positioning: Firetower runs the machines,

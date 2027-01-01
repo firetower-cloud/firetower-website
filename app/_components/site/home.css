@@ -2363,14 +2363,21 @@
   margin: 0 auto;
   text-wrap: balance;
 }
-/* 610px was the measure for the old support line, which was 59 characters and
-   fitted on one. The line under the headline is now 137, and 610 broke it into
-   three short ones — balanced, but far narrower than the 1040px headline above
-   them. 760 is the width at which `text-wrap: balance` settles on two lines of
-   622px instead. It is a ceiling rather than a width: balance picks the actual
-   measure, so this only has to be wide enough to let it find two. */
+/* A ceiling rather than a width: `text-wrap: balance` picks the real measure,
+   so this only has to be wide enough to let it find two lines.
+
+   610px was right for the old support line, which was 59 characters and fitted
+   on one. It broke the longer line into three short ones — balanced, but far
+   narrower than the 1040px headline above them.
+
+   **Set by the French, not the English.** 760 was enough for 151 English
+   characters and not for 177 French ones, which went back to three lines while
+   English stayed at two; the defect was invisible on the page this was checked
+   on. 800 gives English two lines at 650px and French two at 770px, both
+   comfortably under their own headlines. Whatever this becomes, measure /fr
+   before believing it. */
 .marketing-site .hero-support {
-  max-width: 760px;
+  max-width: 800px;
   text-wrap: balance;
 }
 

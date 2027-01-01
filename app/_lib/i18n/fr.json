@@ -291,7 +291,6 @@
   "Let’s plan your deployment.": "Préparons votre déploiement.",
   "Tell us where you want to run Firetower and what you want your first agent team to do.": "Dites-nous où vous souhaitez installer Firetower et ce que vous voulez confier à votre première équipe d’agents.",
   "Your coding agents, always on.": "Vos agents de code, toujours actifs.",
-  "Run Claude Code, Codex, and other coding agents with as many subscriptions as you like, in cloud sandboxes or on your own infrastructure.": "Faites tourner Claude Code, Codex et d’autres agents de code avec autant d’abonnements que vous voulez, dans des sandboxes cloud ou sur votre propre infrastructure.",
   "Start Firetower Cloud": "Démarrer Firetower Cloud",
   "Terms": "Conditions",
   "Privacy": "Confidentialité",
@@ -329,5 +328,6 @@
   "rented machines.": "machines louées.",
   "days of usage history.": "jours d’historique d’utilisation.",
   "Run Firetower on your own infrastructure — your servers, your network, your data. Deployment, agent workflows and ongoing support from the team that builds it.": "Faites tourner Firetower sur votre propre infrastructure : vos serveurs, votre réseau, vos données. Déploiement, workflows d’agents et assistance continue par l’équipe qui le développe.",
-  "The same machine, priced on every sandbox provider that publishes enough to price it.": "La même machine, chiffrée chez chaque fournisseur de sandboxes qui publie de quoi la chiffrer."
+  "The same machine, priced on every sandbox provider that publishes enough to price it.": "La même machine, chiffrée chez chaque fournisseur de sandboxes qui publie de quoi la chiffrer.",
+  "Run Claude Code, Codex, and other coding agents with as many subscriptions as you like, in the most affordable cloud sandboxes or on your own machines.": "Faites tourner Claude Code, Codex et d’autres agents de code avec autant d’abonnements que vous voulez, dans les sandboxes cloud les plus abordables ou sur vos propres machines."
 }
