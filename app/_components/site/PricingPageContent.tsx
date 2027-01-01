@@ -8,6 +8,7 @@ import { pricingLd } from "../../_lib/structured-data";
 import {
   OURS,
   PLAN,
+  PLANS,
   HOURS_PER_MONTH,
   money,
   rate,
@@ -60,23 +61,47 @@ export function PricingPageContent({ locale = "en" }: LocalizedProps) {
 
         {/* ── The plan ───────────────────────────────────────────────── */}
         <section className="pricing-block" id="plan">
-          <h2>{t("The plan")}</h2>
-          <div className="plan-card">
-            <div className="plan-figure">
-              <strong>{money(PLAN.centsPerSeat)}</strong>
-              <span>{t("per seat, per month")}</span>
-            </div>
-            <ul className="plan-points">
-              <li>{t("Everyone in your organisation, billed per seat.")}</li>
-              {/* Number first, then one whole clause — see PricingSection. */}
-              <li>
-                {PLAN.retentionDays / 30} {t("months of usage history.")}
-              </li>
-              <li>
-                {PLAN.maxSeats} {t("seats maximum.")}
-              </li>
-              <li>{t("Your own agent subscriptions, as many as you like.")}</li>
-            </ul>
+          <h2>{t("The plans")}</h2>
+          <div className="plan-grid">
+            {PLANS.map((p) => (
+              <div className="plan-card" key={p.name}>
+                <h3>{p.name}</h3>
+                <div className="plan-figure">
+                  {p.centsPerSeat !== null ? (
+                    <>
+                      <strong>{money(p.centsPerSeat)}</strong>
+                      <span>{t("per seat, per month")}</span>
+                    </>
+                  ) : (
+                    <>
+                      <strong>{money(p.floorCents ?? 0)}</strong>
+                      <span>{t("a month and up, quoted")}</span>
+                    </>
+                  )}
+                </div>
+                <ul className="plan-points">
+                  {/* Number first, then one whole clause — word order. */}
+                  <li>
+                    {p.retentionDays
+                      ? `${p.retentionDays / 30} ${t("months of usage history.")}`
+                      : t("Usage history to suit.")}
+                  </li>
+                  <li>
+                    {p.maxMachines
+                      ? `${p.maxMachines} ${t("rented machines.")}`
+                      : t("Machines to suit.")}
+                  </li>
+                  <li>
+                    {p.name === "Team"
+                      ? `${PLAN.maxSeats} ${t("seats maximum.")}`
+                      : t("Your own agent subscriptions, as many as you like.")}
+                  </li>
+                </ul>
+                {!p.selfServe && (
+                  <p className="plan-quoted">{t("Talk to us.")}</p>
+                )}
+              </div>
+            ))}
           </div>
           <p className="block-note">
             {t(

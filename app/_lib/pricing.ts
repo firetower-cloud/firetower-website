@@ -1,18 +1,31 @@
 /**
  * What Firetower Cloud costs, and what the same machine costs elsewhere.
  *
- * ## Our own figures are not here yet
+ * ## Where these figures come from
  *
- * [`OURS`] is `null`, and everything that draws a price checks it. The
- * catalogue is not in this repository or in the application's: it is read
- * live from the supplier plus margin and served by `backend`, and the one
- * file that looks like it holds prices disqualifies itself —
- * `machines/wire.rs` says of `fixtures/machines-v1.json`, *"Shape rather
- * than values — the fixture's figures are invented."* `/api/v1/machines/
- * shapes` on Firetower Cloud answers 401 without an administrator's session.
+ * The `backend` repository, which is where the catalogue actually lives:
+ * `ft-cloud-db/migrations/20261218000001_…_at_one_price.sql` seeds `shapes`,
+ * and no migration after it moves a price. `price_micros_per_hour` is the
+ * published figure — the one a customer is quoted — and this file carries it
+ * in dollars.
  *
- * So the sizes and the rates are the owner's to supply. Fill [`OURS`] in and
- * every view below stops drawing its pending state. Nothing else changes.
+ * **Per month is 730 hours of the hourly rate and is stored nowhere.**
+ * `catalogue.rs` calls it a card's illustration rather than a second price,
+ * and `ft-cloud-api`'s tests pin $0.070 × 730 = $51.10. [`perMonth`] does the
+ * same arithmetic, so the site and the product cannot drift apart.
+ *
+ * Plans are from the same catalogue, read after the migrations that moved
+ * them: Team to $15 in `20261216000003`, its retention to 180 days and the
+ * seat ceiling to 500 in `20261216000002`.
+ *
+ * ## What is deliberately not carried across
+ *
+ * `shapes` also holds **`provider_spec`** — the supplier's own part numbers —
+ * and `ShapeRow::costs`, what each rack charges to run one. Neither is here
+ * and neither may be. Published prices are meant to be read by customers;
+ * those two columns are the supplier's identity and the margin on every tier,
+ * which is the whole of what `machines/no_provider.rs` exists to keep off a
+ * public surface.
  *
  * ## No supplier is named, here or anywhere
  *
@@ -23,14 +36,46 @@
  * every tier. The website holds the same line.
  */
 
-/** The plan. Asserted in the application's `buy-organisation.test.tsx`. */
+export type PlanRow = {
+  name: string;
+  /** Cents per seat per month. `null` where the plan is quoted. */
+  centsPerSeat: number | null;
+  /** Cents. Enterprise only, and a floor rather than a price. */
+  floorCents?: number;
+  /** Days of usage history. `null` means the host's own. */
+  retentionDays: number | null;
+  maxMachines: number | null;
+  selfServe: boolean;
+};
+
+/**
+ * The plan catalogue.
+ *
+ * Team's $15 is pinned twice — `price_cents_per_seat` in the catalogue, and
+ * `TEAM.centsPerSeat` in the application, which `buy-organisation.test.tsx`
+ * asserts. Business is $45 and has not moved. Enterprise carries no per-seat
+ * price at all: `self_serve` is false, so there is no code path that can
+ * charge for it, and its $1,500 is a floor quoted from.
+ */
+export const PLANS: PlanRow[] = [
+  { name: "Team", centsPerSeat: 1500, retentionDays: 180, maxMachines: 5, selfServe: true },
+  { name: "Business", centsPerSeat: 4500, retentionDays: 365, maxMachines: 30, selfServe: true },
+  {
+    name: "Enterprise",
+    centsPerSeat: null,
+    floorCents: 150_000,
+    retentionDays: null,
+    maxMachines: null,
+    selfServe: false,
+  },
+];
+
+/** The one the homepage quotes: the cheapest way in. */
 export const PLAN = {
   name: "Team",
-  /** `TEAM.centsPerSeat` in `desktop/src/ui/BuyOrganisation.tsx`. */
   centsPerSeat: 1500,
-  /** `billing::RETENTION_DAYS`, and the signup card's *6 months*. */
   retentionDays: 180,
-  /** `MAX_SEATS` in the same file. */
+  /** `tenants::MAX_SEATS`, raised from 50. */
   maxSeats: 500,
 } as const;
 
@@ -51,7 +96,21 @@ export type Size = {
  * the size the comparison prices on every provider; it has to be one of
  * `sizes`, which [`referenceSize`] checks.
  */
-export const OURS: { sizes: Size[]; reference: string } | null = null;
+export const OURS: { sizes: Size[]; reference: string } | null = {
+  // The catalogue's own sizes, minus the region suffix their display names
+  // carry: `regions` left the sellable surface in `20261209000003`, so a row
+  // still reading "EU" would offer a choice that is not on sale.
+  sizes: [
+    { name: "Small", cpus: 2, memoryGb: 4, diskGb: 40, perHour: 0.016 },
+    { name: "Standard", cpus: 4, memoryGb: 8, diskGb: 80, perHour: 0.034 },
+    { name: "Large", cpus: 8, memoryGb: 16, diskGb: 160, perHour: 0.07 },
+    { name: "Extra large", cpus: 16, memoryGb: 32, diskGb: 640, perHour: 0.31 },
+  ],
+  // 4 vCPU / 8 GB is the size every sandbox provider prices against, and we
+  // happen to sell exactly it — so the comparison anchors there with nothing
+  // to convert and nothing to argue about.
+  reference: "Standard",
+};
 
 export const HOURS_PER_MONTH = 730;
 
@@ -97,6 +156,17 @@ export const VERIFIED_ON = "2027-01-01";
 export const REFERENCE_SPEC = "4 vCPU / 8 GB";
 
 export const RIVALS: Rival[] = [
+  {
+    // The closest competitor, and the one it would be most tempting to omit:
+    // we beat it by 6%, against 10× and 20× further down. Leaving it out
+    // would make the chart a better advertisement and a worse argument.
+    name: "boat",
+    perHour: 0.036,
+    workings:
+      "their published rate for the 4 vCPU / 8 GB size they call default — " +
+      "a list price rather than a computed one",
+    source: "https://docs.boat.dev/pricing",
+  },
   {
     name: "E2B",
     perHour: 0.3312,

@@ -235,21 +235,39 @@
 
 /* ── The plan card ───────────────────────────────────────────────────── */
 
-.marketing-site .plan-card {
+.marketing-site .plan-grid {
   display: grid;
-  gap: 26px;
+  gap: 16px;
   grid-template-columns: 1fr;
+}
+
+@media (min-width: 760px) {
+  .marketing-site .plan-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.marketing-site .plan-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 26px;
+  padding: 24px;
   background: var(--surface);
 }
 
-@media (min-width: 680px) {
-  .marketing-site .plan-card {
-    grid-template-columns: 210px minmax(0, 1fr);
-    align-items: center;
-  }
+.marketing-site .plan-card h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.marketing-site .plan-quoted {
+  margin: auto 0 0;
+  font-size: 14px;
+  color: var(--muted);
 }
 
 .marketing-site .plan-figure strong {
