@@ -95,62 +95,6 @@
   color: var(--muted);
 }
 
-/* ── Workings ────────────────────────────────────────────────────────── */
-
-.marketing-site .workings {
-  margin-top: 30px;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
-  font-size: 14px;
-}
-
-.marketing-site .workings > p {
-  color: var(--body);
-  margin: 0 0 14px;
-  max-width: 62ch;
-}
-
-.marketing-site .workings ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.marketing-site .workings li {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.marketing-site .workings li > a {
-  font-weight: 600;
-  color: var(--ink);
-  align-self: flex-start;
-}
-
-.marketing-site .workings code {
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--body);
-  overflow-wrap: anywhere;
-}
-
-.marketing-site .workings em {
-  font-style: normal;
-  color: var(--muted);
-  font-size: 13px;
-  max-width: 62ch;
-}
-
-.marketing-site .workings-note {
-  margin-top: 18px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
 /* ── The page ────────────────────────────────────────────────────────── */
 
 .marketing-site.pricing-page main {

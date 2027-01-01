@@ -303,8 +303,6 @@
   "One machine, per hour": "Une machine, par heure",
   "Each provider's own published rates, at full use.": "Tarifs publics de chaque fournisseur, à pleine utilisation.",
   "figure pending": "tarif à venir",
-  "Every figure is computed from the provider's own published rates, at the spec above. Check them:": "Chaque chiffre est calculé à partir des tarifs publiés par le fournisseur, pour la configuration ci-dessus. Vérifiez par vous-même :",
-  "Providers whose rate cannot be resolved to one number from their own published pricing are left out rather than estimated.": "Les fournisseurs dont le tarif ne peut pas être ramené à un chiffre unique à partir de leur grille publique sont absents plutôt qu’estimés.",
   "A seat for the product, and metered time for the machines your agents run on. Bring your own agent subscriptions; we do not resell model capacity.": "Un siège pour le produit, et du temps machine décompté pour les machines sur lesquelles tournent vos agents. Apportez vos propres abonnements d’agents : nous ne revendons aucune capacité de modèle.",
   "Draft — machine prices are not filled in yet.": "Brouillon — les tarifs machine ne sont pas encore renseignés.",
   "The plan figures and every competitor figure on this page are real. The Firetower Cloud machine sizes and rates are the one thing still to come.": "Les tarifs de l’offre et tous les chiffres concurrents de cette page sont réels. Seuls les formats et tarifs des machines Firetower Cloud restent à venir.",
@@ -326,10 +324,10 @@
   "Billed by wall-clock time while a machine is up. Stop a machine and it stops costing.": "Facturé au temps réel tant que la machine est allumée. Arrêtez-la et elle cesse de coûter.",
   "hours to a month in the figures above.": "heures par mois dans les chiffres ci-dessus.",
   "Compared to others": "Comparé aux autres",
-  "The same machine, priced on every sandbox provider that publishes enough to price it. We do the arithmetic below so you can check it.": "La même machine, chiffrée chez chaque fournisseur de sandboxes qui publie de quoi la chiffrer. Le calcul est détaillé ci-dessous pour que vous puissiez le vérifier.",
   "Start on Firetower Cloud.": "Démarrez sur Firetower Cloud.",
   "The plans": "Les offres",
   "rented machines.": "machines louées.",
   "days of usage history.": "jours d’historique d’utilisation.",
-  "Run Firetower on your own infrastructure — your servers, your network, your data. Deployment, agent workflows and ongoing support from the team that builds it.": "Faites tourner Firetower sur votre propre infrastructure : vos serveurs, votre réseau, vos données. Déploiement, workflows d’agents et assistance continue par l’équipe qui le développe."
+  "Run Firetower on your own infrastructure — your servers, your network, your data. Deployment, agent workflows and ongoing support from the team that builds it.": "Faites tourner Firetower sur votre propre infrastructure : vos serveurs, votre réseau, vos données. Déploiement, workflows d’agents et assistance continue par l’équipe qui le développe.",
+  "The same machine, priced on every sandbox provider that publishes enough to price it.": "La même machine, chiffrée chez chaque fournisseur de sandboxes qui publie de quoi la chiffrer."
 }

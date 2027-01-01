@@ -26,13 +26,7 @@ import {
  * No JavaScript. Widths are inline percentages computed at build time, so
  * this renders identically in the static export and in a feed reader.
  */
-export function RateChart({
-  locale = "en",
-  showWorkings = false,
-}: {
-  locale?: Locale;
-  showWorkings?: boolean;
-}) {
+export function RateChart({ locale = "en" }: { locale?: Locale }) {
   const t = translator(locale);
   const ours = referenceSize();
   const ceiling = Math.max(...RIVALS.map((r) => r.perHour));
@@ -86,31 +80,6 @@ export function RateChart({
         })}
       </div>
 
-      {showWorkings && (
-        <div className="workings">
-          <p>
-            {t(
-              "Every figure is computed from the provider's own published rates, at the spec above. Check them:",
-            )}
-          </p>
-          <ul>
-            {RIVALS.map((r) => (
-              <li key={r.name}>
-                <a href={r.source} target="_blank" rel="noopener noreferrer">
-                  {r.name}
-                </a>
-                <code>{r.workings}</code>
-                {r.caveat && <em>{r.caveat}</em>}
-              </li>
-            ))}
-          </ul>
-          <p className="workings-note">
-            {t(
-              "Providers whose rate cannot be resolved to one number from their own published pricing are left out rather than estimated.",
-            )}
-          </p>
-        </div>
-      )}
     </figure>
   );
 }

@@ -186,10 +186,10 @@ export function PricingPageContent({ locale = "en" }: LocalizedProps) {
           <h2>{t("Compared to others")}</h2>
           <p className="block-lead">
             {t(
-              "The same machine, priced on every sandbox provider that publishes enough to price it. We do the arithmetic below so you can check it.",
+              "The same machine, priced on every sandbox provider that publishes enough to price it.",
             )}
           </p>
-          <RateChart locale={locale} showWorkings />
+          <RateChart locale={locale} />
         </section>
 
         <section className="pricing-cta">

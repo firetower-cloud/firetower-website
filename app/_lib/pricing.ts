@@ -150,16 +150,40 @@ export function referenceSize(): Size | null {
  * A competitor, and the arithmetic that produced its figure.
  *
  * **Every row is derived from the provider's own published rates**, computed
- * here rather than copied from anybody's comparison. That is not pedantry:
- * the table this was checked against had E2B, Cloudflare, Modal and Vercel
- * right and two others wrong — Daytona at a rate its own pricing page does
- * not offer, and Railway at roughly twice what its published per-minute
- * figures come to. Both are absent below rather than guessed, along with
- * every provider whose rate cannot be resolved to one number from a primary
- * source.
+ * here rather than copied from anybody's comparison.
  *
- * `workings` is shown on the page. A comparison a reader cannot check is an
- * assertion.
+ * ## Who is missing, and why
+ *
+ * The fifteen-row table this was checked against reconciled on nine. The
+ * other six are out, each for a stated reason rather than a shrug:
+ *
+ * - **Daytona** — its pricing page gives a range ($0.0706–$0.235/vCPU-h,
+ *   $0.0113–$0.0162/GiB-h) that resolves to $0.37–$0.41, not the $0.331 that
+ *   table carries.
+ * - **Railway** — its published per-minute figures come to $0.222 on
+ *   container rates or $0.445 on VM rates, against a claimed $0.833.
+ * - **Novita** — says compute depends on CPU, memory and runtime, and
+ *   publishes no rate to multiply.
+ * - **Fly.io Sprites** — the Sprites pricing page is a 404.
+ * - **Islo** — its own pricing page publishes monthly tiers only. Rates of
+ *   $0.07/vCPU-h and $0.04/GB-h circulate third-hand and would give exactly
+ *   $0.600, but they are not on Islo's site and a figure we cannot point at
+ *   is a figure we cannot defend.
+ * - **Runloop** — its pricing page now redirects to `openai.com/codex`.
+ *
+ * Adding any of them would lengthen the chart and weaken it. The first thing
+ * a competitor does with a comparison is check their own row.
+ *
+ * **`workings`, `source` and `caveat` are not rendered.** They were a block on
+ * the page and the owner took it off: it was a wall of arithmetic under a
+ * chart that already carries the numbers. They stay here because the next
+ * person to touch a figure needs to know where it came from, and because a
+ * rate that cannot be re-derived from its source is one nobody can defend
+ * when a competitor disputes it.
+ *
+ * One thing went with that block and is worth knowing: Vercel bills active
+ * CPU rather than wall-clock, so an agent idling on a model call costs a
+ * fraction of the figure shown. It is still recorded in `caveat` below.
  */
 export type Rival = {
   name: string;
@@ -190,16 +214,45 @@ export const RIVALS: Rival[] = [
     source: "https://docs.boat.dev/pricing",
   },
   {
+    name: "exe.dev",
+    perHour: 0.21,
+    workings:
+      "$0.105/h per pool, and a pool is 2 vCPU / 4 GiB — so the reference " +
+      "size is two of them",
+    source: "https://exe.dev/pricing",
+  },
+  {
+    name: "Freestyle",
+    perHour: 0.2645,
+    workings: "$0.04032/vCPU-h × 4 + $0.0129/GB-h × 8",
+    source: "https://www.freestyle.sh/pricing",
+  },
+  {
     name: "E2B",
     perHour: 0.3312,
     workings: "$0.000014/vCPU-s × 4 × 3600 + $0.0000045/GiB-s × 8 × 3600",
     source: "https://e2b.dev/pricing",
   },
   {
+    name: "Blaxel",
+    perHour: 0.3312,
+    workings:
+      "$0.0000115/GB-s × 8 × 3600 — Blaxel publishes no separate vCPU rate, " +
+      "because CPU scales with the memory you allocate",
+    source: "https://www.blaxel.ai/pricing",
+  },
+  {
     name: "Cloudflare",
     perHour: 0.36,
     workings: "$0.000020/vCPU-s × 4 × 3600 + $0.0000025/GiB-s × 8 × 3600",
     source: "https://developers.cloudflare.com/containers/pricing/",
+  },
+  {
+    name: "AWS AgentCore",
+    perHour: 0.4336,
+    workings:
+      "$0.0895/vCPU-h × 4 + $0.00945/GB-h × 8, at the Code Interpreter rate",
+    source: "https://aws.amazon.com/bedrock/agentcore/pricing/",
   },
   {
     name: "Modal",
