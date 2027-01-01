@@ -1,4 +1,9 @@
-import { translator, type LocalizedProps } from "../../_lib/i18n";
+import {
+  translator,
+  localizedHref,
+  type LocalizedProps,
+} from "../../_lib/i18n";
+import Link from "next/link";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { CloudButton } from "./CloudButton";
@@ -10,6 +15,7 @@ import {
   PLAN,
   PLANS,
   HOURS_PER_MONTH,
+  keptFor,
   money,
   rate,
   perMonth,
@@ -63,45 +69,60 @@ export function PricingPageContent({ locale = "en" }: LocalizedProps) {
         <section className="pricing-block" id="plan">
           <h2>{t("The plans")}</h2>
           <div className="plan-grid">
-            {PLANS.map((p) => (
-              <div className="plan-card" key={p.name}>
-                <h3>{p.name}</h3>
-                <div className="plan-figure">
+            {PLANS.map((p) => {
+              const kept = p.retentionDays ? keptFor(p.retentionDays) : null;
+              return (
+                <div className="plan-card" key={p.name}>
+                  <h3>{p.name}</h3>
                   {p.centsPerSeat !== null ? (
                     <>
-                      <strong>{money(p.centsPerSeat)}</strong>
-                      <span>{t("per seat, per month")}</span>
+                      <div className="plan-figure">
+                        <strong>{money(p.centsPerSeat)}</strong>
+                        <span>{t("per seat, per month")}</span>
+                      </div>
+                      <ul className="plan-points">
+                        {/* Number first, then one whole clause — word order.
+                            `keptFor` is the application's rule: never a
+                            fraction of a month. */}
+                        <li>
+                          {kept!.value}{" "}
+                          {kept!.unit === "months"
+                            ? t("months of usage history.")
+                            : t("days of usage history.")}
+                        </li>
+                        <li>
+                          {p.maxMachines} {t("rented machines.")}
+                        </li>
+                        <li>
+                          {PLAN.maxSeats} {t("seats maximum.")}
+                        </li>
+                        <li>
+                          {t("Your own agent subscriptions, as many as you like.")}
+                        </li>
+                      </ul>
                     </>
                   ) : (
                     <>
-                      <strong>{money(p.floorCents ?? 0)}</strong>
-                      <span>{t("a month and up, quoted")}</span>
+                      {/* No figure, on the owner's instruction. The catalogue
+                          holds a floor; publishing it would invite somebody to
+                          compare it against a seat price for a different
+                          thing. */}
+                      <p className="plan-onprem">
+                        {t(
+                          "Run Firetower on your own infrastructure — your servers, your network, your data. Deployment, agent workflows and ongoing support from the team that builds it.",
+                        )}
+                      </p>
+                      <Link
+                        className="button outline plan-contact"
+                        href={localizedHref("/enterprise", locale)}
+                      >
+                        {t("Contact us")}
+                      </Link>
                     </>
                   )}
                 </div>
-                <ul className="plan-points">
-                  {/* Number first, then one whole clause — word order. */}
-                  <li>
-                    {p.retentionDays
-                      ? `${p.retentionDays / 30} ${t("months of usage history.")}`
-                      : t("Usage history to suit.")}
-                  </li>
-                  <li>
-                    {p.maxMachines
-                      ? `${p.maxMachines} ${t("rented machines.")}`
-                      : t("Machines to suit.")}
-                  </li>
-                  <li>
-                    {p.name === "Team"
-                      ? `${PLAN.maxSeats} ${t("seats maximum.")}`
-                      : t("Your own agent subscriptions, as many as you like.")}
-                  </li>
-                </ul>
-                {!p.selfServe && (
-                  <p className="plan-quoted">{t("Talk to us.")}</p>
-                )}
-              </div>
-            ))}
+              );
+            })}
           </div>
           <p className="block-note">
             {t(

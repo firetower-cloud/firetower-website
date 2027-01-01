@@ -308,7 +308,6 @@
   "A seat for the product, and metered time for the machines your agents run on. Bring your own agent subscriptions; we do not resell model capacity.": "Un siège pour le produit, et du temps machine décompté pour les machines sur lesquelles tournent vos agents. Apportez vos propres abonnements d’agents : nous ne revendons aucune capacité de modèle.",
   "Draft — machine prices are not filled in yet.": "Brouillon — les tarifs machine ne sont pas encore renseignés.",
   "The plan figures and every competitor figure on this page are real. The Firetower Cloud machine sizes and rates are the one thing still to come.": "Les tarifs de l’offre et tous les chiffres concurrents de cette page sont réels. Seuls les formats et tarifs des machines Firetower Cloud restent à venir.",
-  "The plan": "L’offre",
   "per seat, per month": "par siège et par mois",
   "Everyone in your organisation, billed per seat.": "Toute votre organisation, facturée au siège.",
   "months of usage history.": "mois d’historique d’utilisation.",
@@ -330,9 +329,7 @@
   "The same machine, priced on every sandbox provider that publishes enough to price it. We do the arithmetic below so you can check it.": "La même machine, chiffrée chez chaque fournisseur de sandboxes qui publie de quoi la chiffrer. Le calcul est détaillé ci-dessous pour que vous puissiez le vérifier.",
   "Start on Firetower Cloud.": "Démarrez sur Firetower Cloud.",
   "The plans": "Les offres",
-  "a month and up, quoted": "par mois minimum, sur devis",
   "rented machines.": "machines louées.",
-  "Machines to suit.": "Machines selon vos besoins.",
-  "Usage history to suit.": "Historique d’utilisation selon vos besoins.",
-  "Talk to us.": "Parlons-en."
+  "days of usage history.": "jours d’historique d’utilisation.",
+  "Run Firetower on your own infrastructure — your servers, your network, your data. Deployment, agent workflows and ongoing support from the team that builds it.": "Faites tourner Firetower sur votre propre infrastructure : vos serveurs, votre réseau, vos données. Déploiement, workflows d’agents et assistance continue par l’équipe qui le développe."
 }

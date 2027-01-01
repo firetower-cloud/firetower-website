@@ -241,9 +241,9 @@
   grid-template-columns: 1fr;
 }
 
-@media (min-width: 760px) {
+@media (min-width: 680px) {
   .marketing-site .plan-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -264,10 +264,17 @@
   letter-spacing: 0.01em;
 }
 
-.marketing-site .plan-quoted {
-  margin: auto 0 0;
-  font-size: 14px;
-  color: var(--muted);
+.marketing-site .plan-onprem {
+  margin: 0;
+  color: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.marketing-site .plan-contact {
+  align-self: flex-start;
+  margin-top: auto;
 }
 
 .marketing-site .plan-figure strong {

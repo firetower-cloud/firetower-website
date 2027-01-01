@@ -40,8 +40,6 @@ export type PlanRow = {
   name: string;
   /** Cents per seat per month. `null` where the plan is quoted. */
   centsPerSeat: number | null;
-  /** Cents. Enterprise only, and a floor rather than a price. */
-  floorCents?: number;
   /** Days of usage history. `null` means the host's own. */
   retentionDays: number | null;
   maxMachines: number | null;
@@ -49,21 +47,45 @@ export type PlanRow = {
 };
 
 /**
- * The plan catalogue.
+ * How long history is kept, said the way a person would say it.
+ *
+ * **The application's rule, ported exactly** — `keptFor` in
+ * `desktop/src/ui/org-copy.ts`: months only where the days divide into them,
+ * otherwise days. 180 is *6 months*; 365 is *365 days*, not *12.1666…*.
+ *
+ * A bare `days / 30` put that fraction on the page. The unit is returned
+ * separately from the number so each can be translated without splitting a
+ * sentence around the figure.
+ */
+export function keptFor(days: number): { value: number; unit: "months" | "days" } {
+  return days % 30 === 0 && days >= 60
+    ? { value: days / 30, unit: "months" }
+    : { value: days, unit: "days" };
+}
+
+/**
+ * What the site sells, which is not everything the catalogue holds.
  *
  * Team's $15 is pinned twice — `price_cents_per_seat` in the catalogue, and
  * `TEAM.centsPerSeat` in the application, which `buy-organisation.test.tsx`
- * asserts. Business is $45 and has not moved. Enterprise carries no per-seat
- * price at all: `self_serve` is false, so there is no code path that can
- * charge for it, and its $1,500 is a floor quoted from.
+ * asserts.
+ *
+ * **Business is in the catalogue and not here.** It is $45 and sellable, and
+ * the owner took it off the site for now. That is a decision about what to
+ * put in front of people rather than a fact about the product, so it lives in
+ * this list rather than being edited out of anything upstream.
+ *
+ * **Enterprise carries no figure.** The catalogue has a $1,500 floor against
+ * it, and the owner's instruction is not to publish one: the conversation is
+ * about running Firetower on the customer's own infrastructure, and a price
+ * beside that invites somebody to compare it with a seat fee for a different
+ * thing. `self_serve` is false either way, so no code path can charge for it.
  */
 export const PLANS: PlanRow[] = [
   { name: "Team", centsPerSeat: 1500, retentionDays: 180, maxMachines: 5, selfServe: true },
-  { name: "Business", centsPerSeat: 4500, retentionDays: 365, maxMachines: 30, selfServe: true },
   {
     name: "Enterprise",
     centsPerSeat: null,
-    floorCents: 150_000,
     retentionDays: null,
     maxMachines: null,
     selfServe: false,
