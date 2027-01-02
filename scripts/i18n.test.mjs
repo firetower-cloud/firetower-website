@@ -36,15 +36,6 @@ test("localized links retain documentation paths, queries and anchors", () => {
   }
 });
 
-test("all release-button copy has a French translation, including menus and platform details", () => {
-  const dictionary = JSON.parse(readFileSync("app/_lib/i18n/fr.json", "utf8"));
-  const downloads = JSON.parse(readFileSync("app/_lib/downloads.json", "utf8"));
-  for (const download of downloads) {
-    assert.ok(dictionary[download.label], download.label);
-    assert.ok(dictionary[download.detail], download.detail);
-  }
-});
-
 test("every French guide keeps the English guide's anchors, screenshots, and technical commands", () => {
   const english = JSON.parse(
     readFileSync("content/docs-manifest.json", "utf8"),
@@ -105,7 +96,7 @@ test("every French guide keeps the English guide's anchors, screenshots, and tec
       `${doc.id}: English documentation link`,
     );
     assert.equal(
-      /Select to enlarge|Desktop app · sample data|Enlarge:/.test(fr),
+      /Select to enlarge|Web app · sample data|Enlarge:/.test(fr),
       false,
       `${doc.id}: untranslated caption`,
     );

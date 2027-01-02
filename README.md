@@ -63,23 +63,26 @@ The snapshot records the audited app commit. Update it when app links change. Th
 
 After deployment, verify indexing and Core Web Vitals in Search Console and submit `https://usefiretower.com/sitemap.xml`. Local checks cannot establish production indexing or real-user performance.
 
-## Downloads
+## The call to action
 
-`DownloadButton` detects the visitor's platform, including iPad desktop mode, and offers all supported alternatives. Unsupported or unknown platforms get the platform chooser.
+Every primary button — nav, hero and closing section — is `CloudButton`, one link to `cloud.usefiretower.com`. There is no platform detection and no release feed to read: the control plane serves the same web application the native shells wrapped, so a browser is the product rather than a lesser version of it.
 
-The resolver reads GitHub's release list and selects stable `desktop-v*` and `mobile-v*` packages separately. It only uses asset URLs actually returned by GitHub. It excludes signatures, drafts and prereleases. iOS uses the existing TestFlight invitation. Results are cached locally for six hours, with one request shared by the page's buttons.
+This replaced `DownloadButton`, which resolved the visitor's platform against GitHub's release list and offered an installer. The desktop installers it offered are no longer built — the application repository took those jobs out of CI, and the last ones published were `desktop-v0.52.0` on 14 December 2026 — so the snapshot it fell back to was serving 0.46.0 against a product at 0.98. Gone with it: `app/_lib/downloads.ts`, the committed snapshot, `scripts/sync-downloads.mjs`, its unit tests and the six-hourly `refresh-downloads.yml` workflow.
 
-If GitHub is unavailable or rate-limited, the checked-in snapshot remains usable. Refresh that fallback periodically:
-
-```sh
-npm run sync:downloads
-```
-
-This does not require a GitHub token or a website backend. Unit tests cover release selection, asset validation and device detection.
+The mobile applications are still built and released. They are listed in `/docs/join`, which is where somebody looking for a device goes.
 
 ## Images and branding
 
-The homepage product views come from the approved v102 redesign. Workflow, sharing, phone and fallback examples are illustrative. The setup and workflow guides use step-by-step screenshots of real desktop components with sample API data, in both themes. Sharing, backup and update screenshots highlight the controls to use. Artifact and preview examples use the actual annotation picker. Native app update availability is simulated for capture; screenshots do not demonstrate a live installation, provider sign-in, backup or upgrade. Capturing them did not change the application repository.
+Screenshots are captioned **Web app · sample data**. The application is one
+bundle in two shells and only one of them is left — the browser tab the control
+plane serves — so the captions say web app even though the captures predate the
+desktop installers being retired. The interface is identical; the shell is not
+worth naming. The caption is written into each `<figcaption>` in
+`content/docs/`, and the lightbox's copy of it is in
+`app/_components/site/DocBody.tsx`; `scripts/i18n.test.mjs` holds the French
+bodies to not carrying the English one.
+
+The homepage product views come from the approved v102 redesign. Workflow, sharing, phone and fallback examples are illustrative. The setup and workflow guides use step-by-step screenshots of real application components with sample API data, in both themes. Sharing, backup and update screenshots highlight the controls to use. Artifact and preview examples use the actual annotation picker. Screenshots do not demonstrate a live installation, provider sign-in, backup or upgrade. Capturing them did not change the application repository.
 
 Images and fonts are served locally. `image-sizes.json` reserves the correct image dimensions before loading. DM Sans is licensed under the SIL Open Font License. Agent logos retain their owners' branding; Cursor and Mistral artwork came from their official brand pages.
 

@@ -5,7 +5,7 @@ import {
   type LocalizedProps,
 } from "../../_lib/i18n";
 import Link from "next/link";
-import { DownloadButton } from "./DownloadButton";
+import { CloudButton } from "./CloudButton";
 import { ProductImage } from "./ProductImage";
 export function Hero({ locale = "en" }: LocalizedProps) {
   const t = translator(locale);
@@ -15,12 +15,28 @@ export function Hero({ locale = "en" }: LocalizedProps) {
         <svg className="hero-emblem" viewBox="0 0 64 80" aria-hidden="true">
           <use href="#tower" />
         </svg>
-        <h1>{t("Run AI coding teams on your own infrastructure, 24/7.")}</h1>
+        {/* The heading is still the application's `SIGN_HEADING`, from
+            `desktop/src/ui/onboarding/onboarding-copy.ts`, with this site's
+            full stop on it.
+
+            **The line under it is no longer `SIGN_SUB`.** It was, word for
+            word, and the owner has since replaced "in cloud sandboxes or on
+            your own infrastructure" with "in the most affordable cloud
+            sandboxes or on your own machines". The two surfaces now say
+            different things, which is a product decision rather than a
+            drift — but `signin-copy-port.test.ts` pins the application's
+            copy, so nothing over there moves on its own and anybody
+            reconciling the two should start here. */}
+        <h1>{t("Your coding agents, always on.")}</h1>
         <p className="hero-support">
-          {t("Built for enterprise. Unopinionated harness, model agnostic.")}
+          {t(
+            "Run Claude Code, Codex, and other coding agents with as many subscriptions as you like, in the most affordable cloud sandboxes or on your own machines.",
+          )}
         </p>
+        {/* The two buttons are the positioning: Firetower runs the machines,
+            or you do. Keep them adjacent. */}
         <div className="hero-actions">
-          <DownloadButton locale={locale} />
+          <CloudButton locale={locale} />
           <Link
             className="button outline features-link"
             href={localizedHref("/docs/install-firetower", locale)}

@@ -43,7 +43,7 @@ jobs:
       - name: lint
         run: npm run lint
 
-      - name: test download selection
+      - name: test routing and translations
         run: npm test
 
       - name: build

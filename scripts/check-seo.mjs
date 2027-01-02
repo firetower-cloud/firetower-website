@@ -289,6 +289,9 @@ if (!read("docs/requirements.md").includes("|"))
 for (const [english, french] of [
   ["/", "/fr"],
   ["/enterprise", "/fr/enterprise"],
+  ["/pricing", "/fr/pricing"],
+  ["/terms", "/fr/terms"],
+  ["/privacy", "/fr/privacy"],
   ...manifest.map((d) => {
     const path = "/docs" + (d.slug ? "/" + d.slug : "");
     return [path, "/fr" + path];
@@ -340,7 +343,9 @@ for (const [english, french] of [
       fail(path, "missing localized WebPage structured data");
   }
 }
-if (!read("fr.html").includes("Faites travailler vos agents de code"))
+// The French H1. Pinned deliberately: an export that renders the English
+// headline into /fr is the failure this catches, and it looks fine.
+if (!read("fr.html").includes("Vos agents de code, toujours actifs"))
   fail("/fr", "French content is not present in static HTML");
 if (!read("fr/enterprise.html").includes("Notre expertise."))
   fail("/fr/enterprise", "French offer is not present in static HTML");

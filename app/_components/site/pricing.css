@@ -1,0 +1,380 @@
+/* Pricing: the rate chart, the plan card and the size table.
+   Site tokens only. The chart is monochrome with one bar picked out in ink —
+   a palette would be decoration, since the only variable is length. */
+
+/* ── The chart ───────────────────────────────────────────────────────── */
+
+.marketing-site .rate-chart {
+  margin: 0;
+  max-width: 880px;
+}
+
+.marketing-site .rate-chart figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 26px;
+  font-size: 14px;
+}
+
+.marketing-site .rate-chart figcaption strong {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.marketing-site .rate-chart figcaption span {
+  color: var(--muted);
+}
+
+.marketing-site .bars {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.marketing-site .bar-row {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+}
+
+.marketing-site .bar-name {
+  font-size: 14px;
+  text-align: right;
+  color: var(--body);
+  overflow-wrap: anywhere;
+}
+
+.marketing-site .bar-row.ours .bar-name {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.marketing-site .bar-track {
+  display: block;
+  min-width: 0;
+}
+
+.marketing-site .bar {
+  display: block;
+  height: 22px;
+  border-radius: 3px;
+  background: var(--stage);
+}
+
+.marketing-site .bar-row.ours .bar {
+  background: var(--ink);
+}
+
+/* No figure yet: an outline, so the row holds its place without implying
+   a number. See `pricing.ts`. */
+.marketing-site .bar-row.pending .bar {
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--ink) 10%, transparent) 0 6px,
+    transparent 6px 12px
+  );
+  border: 1px dashed var(--line);
+}
+
+.marketing-site .bar-value {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--body);
+}
+
+.marketing-site .bar-row.ours .bar-value {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.marketing-site .bar-value b {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* ── The page ────────────────────────────────────────────────────────── */
+
+.marketing-site.pricing-page main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 28px 96px;
+}
+
+.marketing-site .pricing-head {
+  padding: 72px 0 34px;
+}
+
+.marketing-site .pricing-head h1 {
+  font-size: clamp(40px, 6vw, 58px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  margin: 0 0 14px;
+}
+
+.marketing-site .pricing-head .lead {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--body);
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+.marketing-site .pricing-draft {
+  border: 1px dashed var(--signal);
+  background: color-mix(in srgb, var(--signal) 8%, transparent);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 42px;
+}
+
+.marketing-site .pricing-draft strong {
+  display: block;
+  color: var(--signal);
+  margin-bottom: 4px;
+}
+
+.marketing-site .pricing-draft p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--body);
+  max-width: 68ch;
+}
+
+.marketing-site .pricing-block {
+  padding: 34px 0;
+  border-top: 1px solid var(--line);
+}
+
+.marketing-site .pricing-block h2 {
+  font-size: clamp(22px, 3vw, 28px);
+  letter-spacing: -0.025em;
+  margin: 0 0 12px;
+}
+
+.marketing-site .pricing-block .block-lead {
+  color: var(--body);
+  max-width: 64ch;
+  margin: 0 0 24px;
+  text-wrap: pretty;
+}
+
+.marketing-site .block-note {
+  margin: 20px 0 0;
+  font-size: 13.5px;
+  color: var(--muted);
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+.marketing-site .pending-row {
+  padding: 22px;
+  border: 1px dashed var(--line);
+  border-radius: 9px;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ── The plan card ───────────────────────────────────────────────────── */
+
+.marketing-site .plan-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 680px) {
+  .marketing-site .plan-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.marketing-site .plan-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  background: var(--surface);
+}
+
+.marketing-site .plan-card h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.marketing-site .plan-onprem {
+  margin: 0;
+  color: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.marketing-site .plan-contact {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.marketing-site .plan-figure strong {
+  display: block;
+  font-size: 46px;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+}
+
+.marketing-site .plan-figure span {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.marketing-site .plan-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.marketing-site .plan-points li {
+  padding-left: 20px;
+  position: relative;
+  color: var(--body);
+}
+
+.marketing-site .plan-points li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+/* ── The size table ──────────────────────────────────────────────────── */
+
+.marketing-site .size-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.marketing-site .size-table th,
+.marketing-site .size-table td {
+  text-align: left;
+  padding: 12px 16px 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.marketing-site .size-table thead th {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.marketing-site .size-table tbody th code {
+  font-size: 13px;
+  background: var(--soft);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.marketing-site .size-table .num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ── Closing ─────────────────────────────────────────────────────────── */
+
+.marketing-site .pricing-cta {
+  padding: 56px 0 0;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.marketing-site .pricing-cta h2 {
+  font-size: clamp(26px, 3.4vw, 34px);
+  letter-spacing: -0.03em;
+  margin: 0 0 20px;
+}
+
+/* ── Homepage section ────────────────────────────────────────────────── */
+
+.marketing-site .pricing-section .rate-chart {
+  margin: 0 auto;
+}
+
+.marketing-site .pricing-foot {
+  display: flex;
+  gap: 16px 24px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 34px;
+}
+
+.marketing-site .pricing-foot p {
+  margin: 0;
+  color: var(--body);
+  font-size: 15px;
+}
+
+.marketing-site .pricing-foot strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ── Narrow ──────────────────────────────────────────────────────────── */
+
+@media (max-width: 620px) {
+  .marketing-site .bar-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "name value" "track track";
+    gap: 4px 12px;
+  }
+  .marketing-site .bar-name {
+    grid-area: name;
+    text-align: left;
+  }
+  .marketing-site .bar-value {
+    grid-area: value;
+  }
+  .marketing-site .bar-track {
+    grid-area: track;
+  }
+  .marketing-site .bar {
+    height: 14px;
+  }
+  .marketing-site .bars {
+    gap: 16px;
+  }
+  .marketing-site.pricing-page main {
+    padding: 0 20px 72px;
+  }
+  .marketing-site .pricing-head {
+    padding-top: 48px;
+  }
+  .marketing-site .plan-card {
+    padding: 22px;
+  }
+  .marketing-site .size-table {
+    font-size: 14px;
+  }
+  .marketing-site .size-table th,
+  .marketing-site .size-table td {
+    padding: 10px 10px 10px 0;
+  }
+}

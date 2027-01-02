@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 /* Approved website design, implemented as React components. */
 import { translator, type LocalizedProps } from "../../_lib/i18n";
-import { DownloadButton } from "./DownloadButton";
+import { CloudButton } from "./CloudButton";
 export function Closing({ locale = "en" }: LocalizedProps) {
   const t = translator(locale);
   return (
@@ -24,7 +24,7 @@ export function Closing({ locale = "en" }: LocalizedProps) {
             <br />
             {t("One place to manage the work.")}
           </p>
-          <DownloadButton locale={locale} />
+          <CloudButton locale={locale} />
         </div>
       </div>
     </section>

@@ -7,6 +7,7 @@ import { Architecture } from "./Architecture";
 import { EnterpriseCallout } from "./EnterpriseCallout";
 import { Enterprise } from "./Enterprise";
 import { Subscriptions } from "./Subscriptions";
+import { PricingSection } from "./PricingSection";
 import { FAQ } from "./FAQ";
 import { Closing } from "./Closing";
 import { Footer } from "./Footer";
@@ -32,6 +33,7 @@ export function HomePage({ locale = "en" }: LocalizedProps) {
         <EnterpriseCallout locale={locale} />
         <Workflows locale={locale} />
         <Subscriptions locale={locale} />
+        <PricingSection locale={locale} />
         <FAQ locale={locale} />
         <Closing locale={locale} />
       </main>

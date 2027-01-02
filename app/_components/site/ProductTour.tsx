@@ -121,7 +121,7 @@ export function ProductTour({ locale = "en" }: LocalizedProps) {
           <ProductImage
             name={step.image}
             alt={`Firetower: ${t(step.label)}`}
-            className="desktop-shot"
+            className="wide-shot"
           />
           <ProductImage
             name={step.mobile}

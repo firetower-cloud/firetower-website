@@ -1,0 +1,80 @@
+<p class="legal-lead">This policy explains what Firetower Cloud collects, what it does with it, and how long it keeps it. It covers <a href="https://cloud.usefiretower.com">cloud.usefiretower.com</a> and this website. It does not cover a Firetower installation you host yourself, where you are the controller of everything in it.</p>
+
+<h2 id="who-we-are">1. Who we are</h2>
+<p><strong>Westlabs LLC</strong>, 704 Wallace Street, Clovis, New Mexico 88101, United States, is the controller of personal data processed through Firetower Cloud. For the material your agents work on — your code, your prompts, your files — you are the controller and we process it on your instructions.</p>
+<p>Privacy questions and data requests: <a href="mailto:kevin@westlabs.dev">kevin@westlabs.dev</a>.</p>
+
+<h2 id="conversations">2. Conversations are not kept</h2>
+<p>This is the part most people want to know, so it is first.</p>
+<p>While a workspace is running, the control plane holds its conversation so that clients can follow it and agents can resume. <strong>When a workspace ends, its conversation is deleted within a minute.</strong> There is no grace period, no archive, and nothing to restore it from. A sweep runs continuously and removes the transcript along with the workspace.</p>
+<p>This is a property of how the software is built rather than a promise about how we behave, and the application is open source, so you can read it. We do not keep transcripts, we do not mine them, and we do not use your code or prompts to train models.</p>
+<p>Because of this, your workspace history is not an archive. Export anything you need before a workspace ends.</p>
+
+<h2 id="what-we-collect">3. What we collect</h2>
+<p><strong>Account and organisation.</strong> Your name, email address, the organisation you belong to, your role in it, and your sign-in records. We need these to let you in and to apply your permissions.</p>
+<p><strong>Billing.</strong> Your plan, seat count, subscription status, and the billing address and tax details you give at checkout. Card details go directly to our payment provider; we never see or store a card number.</p>
+<p><strong>Usage records.</strong> A ledger of the work your organisation ran: when a turn happened, which agent and model it used, how many tokens it consumed, who ran it, and the workspace and session names it ran under. This is what the Usage pane is built on and what we bill from. Session and workspace names are text you chose, so avoid putting secrets in them.</p>
+<p><strong>Your material, while it is in play.</strong> Repository contents, workspace files, prompts, artifacts and the credentials you connect. Credentials are stored encrypted. Everything else is held only as long as the work it belongs to — see section 2 and section 5.</p>
+<p><strong>Technical records.</strong> Ordinary server and security logs: IP address, user agent, timestamps, and what was requested. We use them to run, secure and debug the service.</p>
+<p><strong>Website analytics.</strong> On this website we use Google Analytics to count visits and understand which pages are read. It sets cookies. It is not loaded into the application.</p>
+
+<h2 id="why">4. Why we process it, and on what basis</h2>
+<ul>
+  <li><strong>To provide the service</strong> — running workspaces, coordinating agents, applying permissions. Basis: performance of our contract with you.</li>
+  <li><strong>To bill you</strong> — plans, seats, machines, the usage ledger. Basis: contract, and our legal obligation to keep financial records.</li>
+  <li><strong>To keep the service secure and working</strong> — logs, abuse investigation, debugging. Basis: our legitimate interest in a service that stays up and is not abused.</li>
+  <li><strong>To communicate with you</strong> — service notices, security notices, billing. Basis: contract and legitimate interest.</li>
+  <li><strong>To understand this website</strong> — analytics. Basis: your consent where it is required.</li>
+  <li><strong>To comply with the law</strong> — where we must. Basis: legal obligation.</li>
+</ul>
+<p>We do not sell personal data. We do not share it for cross-context behavioural advertising. We do not use it to train models.</p>
+
+<h2 id="retention">5. How long we keep things</h2>
+<table>
+  <thead><tr><th>What</th><th>How long</th></tr></thead>
+  <tbody>
+    <tr><td>Conversation records and workspace files</td><td>Until the workspace ends, then deleted within a minute</td></tr>
+    <tr><td>Usage ledger (billing and analytics)</td><td>180 days, which is the six months shown in the product</td></tr>
+    <tr><td>Account and organisation records</td><td>While your account is open, then deleted on our ordinary schedule after it closes</td></tr>
+    <tr><td>Encrypted credentials you connect</td><td>Until you remove them or close the account</td></tr>
+    <tr><td>Invoices and financial records</td><td>As long as tax and accounting law requires</td></tr>
+    <tr><td>Server and security logs</td><td>A short rolling window, then overwritten</td></tr>
+  </tbody>
+</table>
+
+<h2 id="where-it-goes">6. Where your work goes when an agent runs</h2>
+<p>Firetower does not resell model capacity. You connect your own agent subscriptions and your own git hosts, and when an agent runs, your prompts, code and files go to the provider whose account you chose — under <em>that provider's</em> policy, not ours. The same is true of every git host, task tracker and third-party tool you connect.</p>
+<p>We pass that material through so the work can happen. We do not retain a copy beyond what section 2 and section 5 describe, and we have no control over what those providers do with it. Read their policies; they are the ones holding your code at that moment.</p>
+
+<h2 id="sub-processors">7. Who else processes data for us</h2>
+<p>We keep this list short on purpose.</p>
+<ul>
+  <li><strong>Stripe</strong> — payments, subscriptions and checkout. Receives your billing details and card data directly. We never hold a card number.</li>
+  <li><strong>Google</strong> — sign-in with Google, where you choose it; hosting for this website; and Google Analytics on this website. For sign-in we ask only for <code>openid email</code>, use the answer once to find or create your account, and keep no token: there is no refresh token and no offline access.</li>
+</ul>
+<p>Each is bound to process data only on our instructions.</p>
+
+<h2 id="transfers">8. International transfers</h2>
+<p>We are a United States company and the service is operated from the United States. If you are outside it, your data is transferred there and to the providers above. Where the law requires a transfer mechanism — such as the European Commission's Standard Contractual Clauses — we rely on the one our providers offer. Ask us at <a href="mailto:kevin@westlabs.dev">kevin@westlabs.dev</a> and we will tell you what applies to you.</p>
+
+<h2 id="security">9. Security</h2>
+<p>Connected credentials are stored encrypted, with the root key held separately from database backups. Access is scoped: a person reaches what their organisation's administrators granted them, and organisations are isolated from each other. Transport is encrypted.</p>
+<p>No service is immune. If a breach affects your personal data we will notify you and any regulator we must, within the time the law allows.</p>
+
+<h2 id="your-rights">10. Your rights</h2>
+<p>Depending on where you live, you may have the right to access the personal data we hold about you, to correct it, to delete it, to receive a portable copy, to object to or restrict processing, and to withdraw consent. If you are in the EEA or the UK you may also complain to your data protection authority. If you are in California you may ask what we collected and request deletion, and we will not discriminate against you for asking.</p>
+<p>Write to <a href="mailto:kevin@westlabs.dev">kevin@westlabs.dev</a>. We will respond within the period the law gives us — one month in the EEA and the UK, 45 days in California — and we may need to verify who you are first.</p>
+<p>If your employer runs the organisation your account belongs to, some requests are better directed to them: they decide what exists in their Firetower and who may see it.</p>
+
+<h2 id="self-hosted">11. Self-hosted installations and telemetry</h2>
+<p>If you host Firetower yourself, we are not the controller of what is in it and this policy does not apply to it. A self-hosted installation reports a daily count to us unless an administrator turns it off in Organisation → Settings.</p>
+<p>That digest carries versions and counts: how many people are registered, how many were active, how many workspaces and sessions ran, which agents they used. <strong>It carries no code, no prompts, no repository or branch names, no task titles, no account names, and no identifier for any person</strong> — not even a hashed one. The installation is identified by a salted hash whose salt is minted on your installation and never sent. The settings page shows you the exact document that would be sent, computed on demand.</p>
+
+<h2 id="children">12. Children</h2>
+<p>Firetower Cloud is for businesses and is not directed at children. We do not knowingly collect personal data from anyone under 16. If you believe we have, tell us and we will delete it.</p>
+
+<h2 id="changes">13. Changes to this policy</h2>
+<p>We may update this policy. The effective date at the top of this page tells you when the current version took effect. For material changes we will give reasonable notice before they apply.</p>
+
+<h2 id="contact">14. Contact</h2>
+<p class="legal-address">Westlabs LLC<br>704 Wallace Street<br>Clovis, New Mexico 88101<br>United States<br><a href="mailto:kevin@westlabs.dev">kevin@westlabs.dev</a></p>

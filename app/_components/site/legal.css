@@ -1,0 +1,213 @@
+/* Terms and Privacy. A reading column with a sticky contents list beside it,
+   built on the same tokens as the rest of the site. Nothing here is a new
+   colour or a new typeface — a legal page that looks like a different website
+   reads as somebody else's legal page. */
+
+.marketing-site.legal-page main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 28px 96px;
+}
+
+.marketing-site .legal-head {
+  padding: 72px 0 40px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 48px;
+}
+
+.marketing-site .legal-head .eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.marketing-site .legal-head h1 {
+  font-size: 54px;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  margin: 0 0 16px;
+}
+
+.marketing-site .legal-effective {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.marketing-site .legal-body-wrap {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+/* ── Contents ────────────────────────────────────────────────────────── */
+
+.marketing-site .legal-toc {
+  position: sticky;
+  top: 92px;
+  max-height: calc(100dvh - 120px);
+  overflow-y: auto;
+  font-size: 13px;
+}
+
+.marketing-site .legal-toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.marketing-site .legal-toc a {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: var(--muted);
+  text-decoration: none;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.marketing-site .legal-toc a:hover,
+.marketing-site .legal-toc a:focus-visible {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--ink);
+}
+
+/* ── The document ────────────────────────────────────────────────────── */
+
+.marketing-site .legal-body {
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.marketing-site .legal-body .legal-lead {
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink);
+  padding-bottom: 28px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  text-wrap: pretty;
+}
+
+.marketing-site .legal-body h2 {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin: 44px 0 14px;
+  /* Anchored from the contents list, so clear the sticky header. */
+  scroll-margin-top: 92px;
+}
+
+.marketing-site .legal-body p,
+.marketing-site .legal-body li {
+  text-wrap: pretty;
+}
+
+.marketing-site .legal-body p {
+  margin: 0 0 14px;
+}
+
+.marketing-site .legal-body ul {
+  margin: 0 0 16px;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.marketing-site .legal-body li::marker {
+  color: var(--muted);
+}
+
+.marketing-site .legal-body strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.marketing-site .legal-body a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.marketing-site .legal-body code {
+  font-size: 0.92em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.marketing-site .legal-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 20px;
+  font-size: 15px;
+}
+
+.marketing-site .legal-body th,
+.marketing-site .legal-body td {
+  text-align: left;
+  vertical-align: top;
+  padding: 11px 14px 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.marketing-site .legal-body th {
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.marketing-site .legal-body .legal-address {
+  margin-top: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  line-height: 1.7;
+}
+
+/* ── Narrower ────────────────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .marketing-site .legal-body-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .marketing-site .legal-toc {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    margin-bottom: 36px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+  }
+  .marketing-site .legal-toc ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 2px 12px;
+  }
+}
+
+@media (max-width: 560px) {
+  .marketing-site.legal-page main {
+    padding: 0 20px 72px;
+  }
+  .marketing-site .legal-head {
+    padding-top: 48px;
+  }
+  .marketing-site .legal-head h1 {
+    font-size: 38px;
+  }
+  .marketing-site .legal-body .legal-lead {
+    font-size: 17px;
+  }
+  .marketing-site .legal-body th {
+    white-space: normal;
+  }
+}

@@ -5,7 +5,7 @@ import { LanguageSwitch } from "./LanguageSwitch";
 import Link from "next/link";
 import { useState } from "react";
 import { ThemeButton } from "./ThemeButton";
-import { DownloadButton } from "./DownloadButton";
+import { CloudButton } from "./CloudButton";
 import { EnterpriseContact } from "./EnterpriseContact";
 import { DISCORD_URL, REPO_URL } from "../../_lib/site";
 export function Header({
@@ -48,6 +48,7 @@ export function Header({
           >
             {t("Enterprise")}
           </Link>
+          <Link href={localizedHref("/pricing", locale)}>{t("Pricing")}</Link>
           <Link href={localizedHref("/docs", locale)}>{t("Docs")}</Link>
           <div className="nav-community">
             <a
@@ -94,7 +95,7 @@ export function Header({
           {enterprise ? (
             <EnterpriseContact locale={locale} />
           ) : (
-            <DownloadButton locale={locale} />
+            <CloudButton locale={locale} />
           )}
           <button
             className="menu"
